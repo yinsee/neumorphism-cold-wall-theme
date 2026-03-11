@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cold Wall — Design System</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Mono:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        cw: {
+          bg: '#E0E5EC',
+          'bg-dark': '#2A2D35',
+          surface: '#E0E5EC',
+          'surface-dark': '#32363F',
+          'surface-raised': '#E8ECF2',
+          'surface-raised-dark': '#3A3E47',
+          primary: '#4A7CFF',
+          'primary-hover': '#3A6AEE',
+          'primary-subtle': '#D6E2FF',
+          secondary: '#6C7A8D',
+          accent: '#FF6B5A',
+          'accent-warm': '#FF8A65',
+          border: '#CBD2DC',
+          'border-dark': '#444854',
+          'border-subtle': '#D5DAE2',
+          text: '#2D3142',
+          'text-dark': '#E8ECF2',
+          'text-muted': '#7A8599',
+          'text-disabled': '#A8B0BE',
+          success: '#34C77B',
+          'success-bg': '#E6F9EF',
+          warning: '#FFB74D',
+          'warning-bg': '#FFF4E0',
+          error: '#EF5350',
+          'error-bg': '#FDECEC',
+          info: '#42A5F5',
+          'info-bg': '#E3F2FD',
+          teal: '#4ECDC4',
+          purple: '#7C5CFC',
+          coral: '#FF6B6B',
+          steel: '#8892A4',
+        }
+      },
+      fontFamily: {
+        display: ['Fraunces', 'serif'],
+        body: ['DM Sans', 'sans-serif'],
+        mono: ['Space Mono', 'monospace'],
+      },
+      borderRadius: {
+        'neu': '16px',
+        'neu-sm': '10px',
+        'neu-lg': '24px',
+        'neu-xl': '32px',
+        'neu-pill': '9999px',
+      },
+      boxShadow: {
+        'neu': '6px 6px 12px #b8bec7, -6px -6px 12px #ffffff',
+        'neu-sm': '3px 3px 6px #b8bec7, -3px -3px 6px #ffffff',
+        'neu-lg': '10px 10px 20px #b8bec7, -10px -10px 20px #ffffff',
+        'neu-xl': '15px 15px 30px #b8bec7, -15px -15px 30px #ffffff',
+        'neu-inset': 'inset 3px 3px 6px #b8bec7, inset -3px -3px 6px #ffffff',
+        'neu-inset-lg': 'inset 6px 6px 12px #b8bec7, inset -6px -6px 12px #ffffff',
+        'neu-flat': '0 0 0 transparent',
+        'dark-neu': '6px 6px 12px #22252d, -6px -6px 12px #3e424b',
+        'dark-neu-sm': '3px 3px 6px #22252d, -3px -3px 6px #3e424b',
+        'dark-neu-lg': '10px 10px 20px #22252d, -10px -10px 20px #3e424b',
+        'dark-neu-inset': 'inset 3px 3px 6px #22252d, inset -3px -3px 6px #3e424b',
+      }
+    }
+  }
+}
+</script>
+<style>
+  :root {
+    --cw-bg: #E0E5EC;
+    --cw-shadow-dark: #b8bec7;
+    --cw-shadow-light: #ffffff;
+    --cw-primary: #4A7CFF;
+    --cw-accent: #FF6B5A;
+    --cw-text: #2D3142;
+    --cw-text-muted: #7A8599;
+    --cw-border: #CBD2DC;
+    --cw-success: #34C77B;
+    --cw-warning: #FFB74D;
+    --cw-error: #EF5350;
+    --cw-info: #42A5F5;
+    --cw-transition-fast: 150ms;
+    --cw-transition-base: 250ms;
+    --cw-transition-slow: 400ms;
+  }
+  .dark {
+    --cw-bg: #2A2D35;
+    --cw-shadow-dark: #22252d;
+    --cw-shadow-light: #3e424b;
+    --cw-text: #E8ECF2;
+    --cw-text-muted: #8892A4;
+    --cw-border: #444854;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cw-bg);
+    color: var(--cw-text);
+    margin: 0;
+    overflow-x: hidden;
+  }
+  .neu-box {
+    background: var(--cw-bg);
+    border-radius: 16px;
+    box-shadow: 6px 6px 12px var(--cw-shadow-dark), -6px -6px 12px var(--cw-shadow-light);
+  }
+  .neu-box-sm {
+    background: var(--cw-bg);
+    border-radius: 10px;
+    box-shadow: 3px 3px 6px var(--cw-shadow-dark), -3px -3px 6px var(--cw-shadow-light);
+  }
+  .neu-box-lg {
+    background: var(--cw-bg);
+    border-radius: 24px;
+    box-shadow: 10px 10px 20px var(--cw-shadow-dark), -10px -10px 20px var(--cw-shadow-light);
+  }
+  .neu-inset {
+    background: var(--cw-bg);
+    border-radius: 12px;
+    box-shadow: inset 3px 3px 6px var(--cw-shadow-dark), inset -3px -3px 6px var(--cw-shadow-light);
+  }
+  .neu-inset-lg {
+    background: var(--cw-bg);
+    border-radius: 16px;
+    box-shadow: inset 6px 6px 12px var(--cw-shadow-dark), inset -6px -6px 12px var(--cw-shadow-light);
+  }
+  .neu-btn {
+    background: var(--cw-bg);
+    border-radius: 12px;
+    box-shadow: 4px 4px 8px var(--cw-shadow-dark), -4px -4px 8px var(--cw-shadow-light);
+    border: none;
+    cursor: pointer;
+    transition: all 200ms ease;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .neu-btn:active {
+    box-shadow: inset 3px 3px 6px var(--cw-shadow-dark), inset -3px -3px 6px var(--cw-shadow-light);
+  }
+  .neu-btn-primary {
+    background: linear-gradient(135deg, #4A7CFF, #3A6AEE);
+    color: white;
+    box-shadow: 4px 4px 8px var(--cw-shadow-dark), -4px -4px 8px var(--cw-shadow-light);
+  }
+  .neu-btn-primary:active {
+    box-shadow: inset 2px 2px 4px rgba(0,0,0,0.2);
+  }
+  .neu-btn-accent {
+    background: linear-gradient(135deg, #FF6B5A, #FF8A65);
+    color: white;
+    box-shadow: 4px 4px 8px var(--cw-shadow-dark), -4px -4px 8px var(--cw-shadow-light);
+  }
+  .neu-input {
+    background: var(--cw-bg);
+    border-radius: 12px;
+    box-shadow: inset 3px 3px 6px var(--cw-shadow-dark), inset -3px -3px 6px var(--cw-shadow-light);
+    border: none;
+    padding: 12px 16px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--cw-text);
+    outline: none;
+    transition: all 200ms ease;
+  }
+  .neu-input:focus {
+    box-shadow: inset 3px 3px 6px var(--cw-shadow-dark), inset -3px -3px 6px var(--cw-shadow-light), 0 0 0 2px var(--cw-primary);
+  }
+  .neu-toggle {
+    width: 52px; height: 28px;
+    background: var(--cw-bg);
+    border-radius: 9999px;
+    box-shadow: inset 3px 3px 6px var(--cw-shadow-dark), inset -3px -3px 6px var(--cw-shadow-light);
+    position: relative;
+    cursor: pointer;
+    transition: all 250ms ease;
+  }
+  .neu-toggle .thumb {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--cw-bg);
+    box-shadow: 2px 2px 4px var(--cw-shadow-dark), -2px -2px 4px var(--cw-shadow-light);
+    position: absolute;
+    top: 3px; left: 3px;
+    transition: all 250ms ease;
+  }
+  .neu-toggle.active {
+    background: var(--cw-primary);
+    box-shadow: inset 2px 2px 4px rgba(0,0,0,0.15);
+  }
+  .neu-toggle.active .thumb {
+    left: 27px;
+    background: white;
+    box-shadow: 2px 2px 4px rgba(0,0,0,0.15);
+  }
+  .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 12px; }
+  .swatch {
+    border-radius: 12px;
+    padding: 20px 12px 12px;
+    text-align: center;
+    font-size: 11px;
+    font-family: 'Space Mono', monospace;
+    cursor: pointer;
+    transition: transform 150ms ease;
+  }
+  .swatch:hover { transform: scale(1.05); }
+  .sidebar { width: 260px; position: fixed; top: 0; left: 0; height: 100vh; z-index: 40; overflow-y: auto; padding: 24px 16px; }
+  .sidebar .nav-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px; border-radius: 12px; cursor: pointer;
+    font-size: 14px; color: var(--cw-text-muted);
+    transition: all 200ms ease; margin-bottom: 2px;
+  }
+  .sidebar .nav-item:hover { color: var(--cw-text); }
+  .sidebar .nav-item.active {
+    background: var(--cw-bg);
+    box-shadow: inset 3px 3px 6px var(--cw-shadow-dark), inset -3px -3px 6px var(--cw-shadow-light);
+    color: var(--cw-primary);
+    font-weight: 600;
+  }
+  .sidebar .section-label {
+    font-family: 'Fraunces', serif;
+    font-size: 11px; text-transform: uppercase; letter-spacing: 2px;
+    color: var(--cw-text-muted); padding: 20px 14px 8px; opacity: 0.7;
+  }
+  .main-content { margin-left: 260px; padding: 32px 40px; min-height: 100vh; }
+  .ds-section { padding: 40px 0; }
+  .ds-section + .ds-section { border-top: 1px solid var(--cw-border); }
+  .section-title {
+    font-family: 'Fraunces', serif; font-size: 28px; font-weight: 600;
+    margin-bottom: 8px; color: var(--cw-text);
+  }
+  .section-desc { color: var(--cw-text-muted); font-size: 15px; margin-bottom: 32px; max-width: 640px; line-height: 1.6; }
+  .component-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; margin-bottom: 24px; }
+  .component-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--cw-text-muted); margin-bottom: 12px; }
+  .topbar {
+    position: fixed; top: 0; left: 260px; right: 0; height: 64px; z-index: 30;
+    background: var(--cw-bg); display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .badge-neu {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 14px; border-radius: 9999px; font-size: 12px; font-weight: 600;
+    box-shadow: 2px 2px 4px var(--cw-shadow-dark), -2px -2px 4px var(--cw-shadow-light);
+    background: var(--cw-bg);
+  }
+  .tab-group { display: flex; gap: 4px; padding: 4px; border-radius: 14px; }
+  .tab-item {
+    padding: 10px 20px; border-radius: 12px; font-size: 14px; font-weight: 500;
+    cursor: pointer; transition: all 200ms ease; color: var(--cw-text-muted);
+  }
+  .tab-item.active {
+    background: var(--cw-bg);
+    box-shadow: 3px 3px 6px var(--cw-shadow-dark), -3px -3px 6px var(--cw-shadow-light);
+    color: var(--cw-primary); font-weight: 600;
+  }
+  .card-neu {
+    background: var(--cw-bg); border-radius: 20px;
+    box-shadow: 8px 8px 16px var(--cw-shadow-dark), -8px -8px 16px var(--cw-shadow-light);
+    overflow: hidden;
+  }
+  .progress-bar { height: 8px; border-radius: 9999px; overflow: hidden; }
+  @keyframes fadeInUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+  .fade-in { animation: fadeInUp 0.5s ease forwards; }
+  .mobile-menu-btn { display: none; }
+
+  /* Modal overlay */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 100;
+    background: rgba(0,0,0,0.3); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-content {
+    background: var(--cw-bg); border-radius: 24px;
+    box-shadow: 15px 15px 30px var(--cw-shadow-dark), -15px -15px 30px var(--cw-shadow-light);
+    padding: 32px; max-width: 480px; width: 90%;
+    animation: fadeInUp 0.3s ease;
+  }
+
+  @media (max-width: 1024px) {
+    .sidebar { transform: translateX(-100%); transition: transform 300ms ease; z-index: 50; }
+    .sidebar.open { transform: translateX(0); }
+    .main-content { margin-left: 0; padding: 32px 20px; }
+    .topbar { left: 0; padding: 0 20px; }
+    .mobile-menu-btn { display: flex; }
+    .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.3); z-index: 45; }
+    .sidebar-overlay.open { display: block; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="topbar">
+  <div style="display:flex;align-items:center;gap:16px;">
+    <button class="mobile-menu-btn neu-btn" style="padding:8px 12px;" onclick="toggleSidebar()" aria-label="Menu">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
+    </button>
+    <span style="font-family:'Fraunces',serif;font-size:20px;font-weight:700;letter-spacing:-0.5px;">Cold Wall</span>
+    <span style="font-size:12px;color:var(--cw-text-muted);padding:4px 10px;border-radius:9999px;background:var(--cw-bg);box-shadow:inset 2px 2px 4px var(--cw-shadow-dark),inset -2px -2px 4px var(--cw-shadow-light);">v1.0</span>
+  </div>
+  <div style="display:flex;align-items:center;gap:16px;">
+    <span style="font-size:13px;color:var(--cw-text-muted);">Architecture & Construction</span>
+    <button class="neu-btn" style="padding:10px 12px;display:flex;align-items:center;gap:8px;font-size:13px;" onclick="toggleDark()" id="darkToggle" aria-label="Toggle dark mode">
+      <svg id="sunIcon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      <svg id="moonIcon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- Sidebar Overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<!-- Sidebar -->
+<nav class="sidebar neu-box" id="sidebar" style="border-radius:0;box-shadow:6px 0 12px var(--cw-shadow-dark);">
+  <div style="padding:16px 14px 8px;display:flex;align-items:center;gap:10px;">
+    <div style="width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#4A7CFF,#7C5CFC);display:flex;align-items:center;justify-content:center;">
+      <svg width="18" height="18" fill="white" viewBox="0 0 24 24"><path d="M3 21V9l9-7 9 7v12H3z"/></svg>
+    </div>
+    <div>
+      <div style="font-family:'Fraunces',serif;font-weight:700;font-size:16px;">Cold Wall</div>
+      <div style="font-size:10px;color:var(--cw-text-muted);">Design System</div>
+    </div>
+  </div>
+
+  <div class="section-label">Foundation</div>
+  <div class="nav-item active" data-section="colors"><svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg> Colors</div>
+  <div class="nav-item" data-section="typography"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg> Typography</div>
+  <div class="nav-item" data-section="spacing"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 3H3v18h18V3zM9 3v18M15 3v18M3 9h18M3 15h18"/></svg> Spacing</div>
+  <div class="nav-item" data-section="shadows"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/></svg> Shadows</div>
+  <div class="nav-item" data-section="radius"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9"/><path d="M3 3h9v9"/></svg> Radius</div>
+
+  <div class="section-label">Components</div>
+  <div class="nav-item" data-section="buttons"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="10" rx="5"/></svg> Buttons</div>
+  <div class="nav-item" data-section="forms"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 9h6M9 13h4"/></svg> Forms</div>
+  <div class="nav-item" data-section="cards"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/></svg> Cards</div>
+  <div class="nav-item" data-section="navigation"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg> Navigation</div>
+  <div class="nav-item" data-section="badges"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/></svg> Badges</div>
+  <div class="nav-item" data-section="tabs"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 8h18M3 8v12h18V8M8 4h8l2 4H6l2-4z"/></svg> Tabs</div>
+  <div class="nav-item" data-section="table"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg> Table</div>
+  <div class="nav-item" data-section="modals"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M8 2v4M16 2v4"/></svg> Modals</div>
+
+  <div class="section-label">Samples</div>
+  <div class="nav-item" data-section="sample-dashboard"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Dashboard</div>
+  <div class="nav-item" data-section="sample-home"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Home Page</div>
+  <div class="nav-item" data-section="sample-auth"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Auth</div>
+</nav>
+
+<!-- Main Content -->
+<main class="main-content" style="padding-top:96px;">
+
+  <!-- HEADER -->
+  <div class="ds-section" style="padding-top:0;">
+    <div style="max-width:720px;">
+      <h1 style="font-family:'Fraunces',serif;font-size:44px;font-weight:700;letter-spacing:-1px;line-height:1.15;margin:0 0 16px;">
+        Cold Wall
+      </h1>
+      <p style="font-size:18px;color:var(--cw-text-muted);line-height:1.7;margin:0 0 24px;">
+        A neumorphic design system for architecture and construction software. Tactile surfaces, structural precision, and the quiet confidence of built form.
+      </p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <span class="badge-neu" style="color:#4A7CFF;">Neumorphic</span>
+        <span class="badge-neu" style="color:#FF6B5A;">Architecture</span>
+        <span class="badge-neu" style="color:#7C5CFC;">Construction SaaS</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ FOUNDATION ═══════════ -->
+
+  <!-- F1: Colors -->
+  <section class="ds-section" id="colors">
+    <h2 class="section-title">Colors</h2>
+    <p class="section-desc">A restrained palette grounded in cool grays with vivid structural accents. Every surface shares the same base tone — depth comes from shadow, not color.</p>
+
+    <div class="component-label">Core Palette</div>
+    <div class="swatch-grid" style="margin-bottom:32px;">
+      <div class="swatch" style="background:#4A7CFF;color:white;" onclick="copySwatch(this,'#4A7CFF')">Primary<br>#4A7CFF</div>
+      <div class="swatch" style="background:#3A6AEE;color:white;" onclick="copySwatch(this,'#3A6AEE')">Primary Hover<br>#3A6AEE</div>
+      <div class="swatch" style="background:#D6E2FF;color:#2D3142;" onclick="copySwatch(this,'#D6E2FF')">Primary Subtle<br>#D6E2FF</div>
+      <div class="swatch" style="background:#FF6B5A;color:white;" onclick="copySwatch(this,'#FF6B5A')">Accent<br>#FF6B5A</div>
+      <div class="swatch" style="background:#FF8A65;color:white;" onclick="copySwatch(this,'#FF8A65')">Accent Warm<br>#FF8A65</div>
+      <div class="swatch" style="background:#7C5CFC;color:white;" onclick="copySwatch(this,'#7C5CFC')">Purple<br>#7C5CFC</div>
+      <div class="swatch" style="background:#4ECDC4;color:white;" onclick="copySwatch(this,'#4ECDC4')">Teal<br>#4ECDC4</div>
+      <div class="swatch" style="background:#6C7A8D;color:white;" onclick="copySwatch(this,'#6C7A8D')">Secondary<br>#6C7A8D</div>
+    </div>
+
+    <div class="component-label">Neutral Scale</div>
+    <div class="swatch-grid" style="margin-bottom:32px;">
+      <div class="swatch" style="background:#F5F7FA;color:#2D3142;" onclick="copySwatch(this,'#F5F7FA')">50<br>#F5F7FA</div>
+      <div class="swatch" style="background:#E8ECF2;color:#2D3142;" onclick="copySwatch(this,'#E8ECF2')">100<br>#E8ECF2</div>
+      <div class="swatch" style="background:#E0E5EC;color:#2D3142;" onclick="copySwatch(this,'#E0E5EC')">200 (Base)<br>#E0E5EC</div>
+      <div class="swatch" style="background:#CBD2DC;color:#2D3142;" onclick="copySwatch(this,'#CBD2DC')">300<br>#CBD2DC</div>
+      <div class="swatch" style="background:#A8B0BE;color:#2D3142;" onclick="copySwatch(this,'#A8B0BE')">400<br>#A8B0BE</div>
+      <div class="swatch" style="background:#8892A4;color:white;" onclick="copySwatch(this,'#8892A4')">500<br>#8892A4</div>
+      <div class="swatch" style="background:#7A8599;color:white;" onclick="copySwatch(this,'#7A8599')">600<br>#7A8599</div>
+      <div class="swatch" style="background:#5A6478;color:white;" onclick="copySwatch(this,'#5A6478')">700<br>#5A6478</div>
+      <div class="swatch" style="background:#3D4558;color:white;" onclick="copySwatch(this,'#3D4558')">800<br>#3D4558</div>
+      <div class="swatch" style="background:#2D3142;color:white;" onclick="copySwatch(this,'#2D3142')">900<br>#2D3142</div>
+    </div>
+
+    <div class="component-label">Semantic</div>
+    <div class="swatch-grid">
+      <div class="swatch" style="background:#34C77B;color:white;" onclick="copySwatch(this,'#34C77B')">Success<br>#34C77B</div>
+      <div class="swatch" style="background:#E6F9EF;color:#2D3142;" onclick="copySwatch(this,'#E6F9EF')">Success BG<br>#E6F9EF</div>
+      <div class="swatch" style="background:#FFB74D;color:white;" onclick="copySwatch(this,'#FFB74D')">Warning<br>#FFB74D</div>
+      <div class="swatch" style="background:#FFF4E0;color:#2D3142;" onclick="copySwatch(this,'#FFF4E0')">Warning BG<br>#FFF4E0</div>
+      <div class="swatch" style="background:#EF5350;color:white;" onclick="copySwatch(this,'#EF5350')">Error<br>#EF5350</div>
+      <div class="swatch" style="background:#FDECEC;color:#2D3142;" onclick="copySwatch(this,'#FDECEC')">Error BG<br>#FDECEC</div>
+      <div class="swatch" style="background:#42A5F5;color:white;" onclick="copySwatch(this,'#42A5F5')">Info<br>#42A5F5</div>
+      <div class="swatch" style="background:#E3F2FD;color:#2D3142;" onclick="copySwatch(this,'#E3F2FD')">Info BG<br>#E3F2FD</div>
+    </div>
+  </section>
+
+  <!-- F2: Typography -->
+  <section class="ds-section" id="typography">
+    <h2 class="section-title">Typography</h2>
+    <p class="section-desc">Fraunces for display and headlines — a variable serif with personality. DM Sans for body — geometric clarity. Space Mono for data and code.</p>
+
+    <div class="neu-box" style="padding:32px;margin-bottom:24px;">
+      <div class="component-label">Display — Fraunces</div>
+      <div style="font-family:'Fraunces',serif;">
+        <p style="font-size:48px;font-weight:700;line-height:1.1;margin:0 0 8px;letter-spacing:-1.5px;">H1 · Build Foundations</p>
+        <p style="font-size:11px;color:var(--cw-text-muted);margin:0 0 20px;font-family:'Space Mono',monospace;">Fraunces 700 · 48px / 1.1 · -1.5px tracking</p>
+
+        <p style="font-size:36px;font-weight:700;line-height:1.15;margin:0 0 8px;letter-spacing:-1px;">H2 · Structural Integrity</p>
+        <p style="font-size:11px;color:var(--cw-text-muted);margin:0 0 20px;font-family:'Space Mono',monospace;">Fraunces 700 · 36px / 1.15 · -1px tracking</p>
+
+        <p style="font-size:28px;font-weight:600;line-height:1.2;margin:0 0 8px;letter-spacing:-0.5px;">H3 · Material Choices</p>
+        <p style="font-size:11px;color:var(--cw-text-muted);margin:0 0 20px;font-family:'Space Mono',monospace;">Fraunces 600 · 28px / 1.2 · -0.5px tracking</p>
+
+        <p style="font-size:22px;font-weight:600;line-height:1.3;margin:0 0 8px;">H4 · Section Header</p>
+        <p style="font-size:11px;color:var(--cw-text-muted);margin:0 0 20px;font-family:'Space Mono',monospace;">Fraunces 600 · 22px / 1.3</p>
+
+        <p style="font-size:18px;font-weight:600;line-height:1.4;margin:0 0 8px;">H5 · Subsection</p>
+        <p style="font-size:11px;color:var(--cw-text-muted);margin:0 0 12px;font-family:'Space Mono',monospace;">Fraunces 600 · 18px / 1.4</p>
+
+        <p style="font-size:15px;font-weight:600;line-height:1.4;margin:0 0 8px;">H6 · Small Heading</p>
+        <p style="font-size:11px;color:var(--cw-text-muted);margin:0;font-family:'Space Mono',monospace;">Fraunces 600 · 15px / 1.4</p>
+      </div>
+    </div>
+
+    <div class="neu-box" style="padding:32px;margin-bottom:24px;">
+      <div class="component-label">Body — DM Sans</div>
+      <p style="font-size:18px;line-height:1.6;margin:0 0 16px;max-width:600px;">Lead paragraph: Every building tells a story through its materials and form. This design system captures that narrative in pixels.</p>
+      <p style="font-size:15px;line-height:1.65;color:var(--cw-text);margin:0 0 16px;max-width:600px;">Body text: Standard paragraph for documentation, descriptions, and content. Designed for comfortable reading at any length on screen.</p>
+      <p style="font-size:13px;line-height:1.5;color:var(--cw-text-muted);margin:0 0 16px;">Small: Helper text, captions, and supporting information.</p>
+      <p style="font-size:11px;line-height:1.5;color:var(--cw-text-muted);margin:0;">Caption: Footnotes and metadata labels.</p>
+    </div>
+
+    <div class="neu-box" style="padding:32px;">
+      <div class="component-label">Mono — Space Mono</div>
+      <p style="font-family:'Space Mono',monospace;font-size:14px;line-height:1.6;margin:0 0 12px;">Inline code: <code style="background:var(--cw-bg);padding:2px 8px;border-radius:6px;box-shadow:inset 2px 2px 4px var(--cw-shadow-dark),inset -2px -2px 4px var(--cw-shadow-light);font-size:13px;">border-radius: 16px</code></p>
+      <div class="neu-inset" style="padding:20px;font-family:'Space Mono',monospace;font-size:13px;line-height:1.7;">
+        .neu-surface {<br>
+        &nbsp;&nbsp;background: #E0E5EC;<br>
+        &nbsp;&nbsp;box-shadow:<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;6px 6px 12px #b8bec7,<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;-6px -6px 12px #ffffff;<br>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- F3: Spacing -->
+  <section class="ds-section" id="spacing">
+    <h2 class="section-title">Spacing</h2>
+    <p class="section-desc">4px base unit. The scale builds predictable rhythm across the interface — generous whitespace is core to the neumorphic language.</p>
+
+    <div class="neu-box" style="padding:32px;">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;align-items:center;gap:16px;">
+          <span style="font-family:'Space Mono',monospace;font-size:12px;width:60px;text-align:right;color:var(--cw-text-muted);">4px</span>
+          <div style="height:20px;width:4px;background:#4A7CFF;border-radius:4px;"></div>
+          <span style="font-size:13px;">space-1</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <span style="font-family:'Space Mono',monospace;font-size:12px;width:60px;text-align:right;color:var(--cw-text-muted);">8px</span>
+          <div style="height:20px;width:8px;background:#4A7CFF;border-radius:4px;"></div>
+          <span style="font-size:13px;">space-2</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <span style="font-family:'Space Mono',monospace;font-size:12px;width:60px;text-align:right;color:var(--cw-text-muted);">12px</span>
+          <div style="height:20px;width:12px;background:#4A7CFF;border-radius:4px;"></div>
+          <span style="font-size:13px;">space-3</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <span style="font-family:'Space Mono',monospace;font-size:12px;width:60px;text-align:right;color:var(--cw-text-muted);">16px</span>
+          <div style="height:20px;width:16px;background:#4A7CFF;border-radius:4px;"></div>
+          <span style="font-size:13px;">space-4</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <span style="font-family:'Space Mono',monospace;font-size:12px;width:60px;text-align:right;color:var(--cw-text-muted);">24px</span>
+          <div style="height:20px;width:24px;background:#4A7CFF;border-radius:4px;"></div>
+          <span style="font-size:13px;">space-6</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <span style="font-family:'Space Mono',monospace;font-size:12px;width:60px;text-align:right;color:var(--cw-text-muted);">32px</span>
+          <div style="height:20px;width:32px;background:#4A7CFF;border-radius:4px;"></div>
+          <span style="font-size:13px;">space-8</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <span style="font-family:'Space Mono',monospace;font-size:12px;width:60px;text-align:right;color:var(--cw-text-muted);">48px</span>
+          <div style="height:20px;width:48px;background:#4A7CFF;border-radius:4px;"></div>
+          <span style="font-size:13px;">space-12</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <span style="font-family:'Space Mono',monospace;font-size:12px;width:60px;text-align:right;color:var(--cw-text-muted);">64px</span>
+          <div style="height:20px;width:64px;background:#4A7CFF;border-radius:4px;"></div>
+          <span style="font-size:13px;">space-16</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <span style="font-family:'Space Mono',monospace;font-size:12px;width:60px;text-align:right;color:var(--cw-text-muted);">96px</span>
+          <div style="height:20px;width:96px;background:#4A7CFF;border-radius:4px;"></div>
+          <span style="font-size:13px;">space-24</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- F4: Shadows -->
+  <section class="ds-section" id="shadows">
+    <h2 class="section-title">Shadows</h2>
+    <p class="section-desc">Neumorphism is shadow-driven. Every surface is either extruded or inset — never flat. Light comes from the top-left.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:24px;">
+      <div style="text-align:center;">
+        <div class="neu-box-sm" style="width:140px;height:140px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;">
+          <span style="font-size:13px;color:var(--cw-text-muted);">sm</span>
+        </div>
+        <span style="font-family:'Space Mono',monospace;font-size:11px;color:var(--cw-text-muted);">neu-sm</span>
+      </div>
+      <div style="text-align:center;">
+        <div class="neu-box" style="width:140px;height:140px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;">
+          <span style="font-size:13px;color:var(--cw-text-muted);">md</span>
+        </div>
+        <span style="font-family:'Space Mono',monospace;font-size:11px;color:var(--cw-text-muted);">neu</span>
+      </div>
+      <div style="text-align:center;">
+        <div class="neu-box-lg" style="width:140px;height:140px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;">
+          <span style="font-size:13px;color:var(--cw-text-muted);">lg</span>
+        </div>
+        <span style="font-family:'Space Mono',monospace;font-size:11px;color:var(--cw-text-muted);">neu-lg</span>
+      </div>
+      <div style="text-align:center;">
+        <div class="neu-inset" style="width:140px;height:140px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;">
+          <span style="font-size:13px;color:var(--cw-text-muted);">inset</span>
+        </div>
+        <span style="font-family:'Space Mono',monospace;font-size:11px;color:var(--cw-text-muted);">neu-inset</span>
+      </div>
+      <div style="text-align:center;">
+        <div class="neu-inset-lg" style="width:140px;height:140px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;">
+          <span style="font-size:13px;color:var(--cw-text-muted);">inset lg</span>
+        </div>
+        <span style="font-family:'Space Mono',monospace;font-size:11px;color:var(--cw-text-muted);">neu-inset-lg</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- F5: Radius -->
+  <section class="ds-section" id="radius">
+    <h2 class="section-title">Radius</h2>
+    <p class="section-desc">Soft, generous rounding is central to the neumorphic language. Sharp corners are reserved for data tables only.</p>
+
+    <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:end;">
+      <div style="text-align:center;">
+        <div class="neu-box-sm" style="width:80px;height:80px;border-radius:0;margin:0 auto 8px;"></div>
+        <span style="font-family:'Space Mono',monospace;font-size:11px;color:var(--cw-text-muted);">none · 0px</span>
+      </div>
+      <div style="text-align:center;">
+        <div class="neu-box-sm" style="width:80px;height:80px;border-radius:6px;margin:0 auto 8px;"></div>
+        <span style="font-family:'Space Mono',monospace;font-size:11px;color:var(--cw-text-muted);">sm · 6px</span>
+      </div>
+      <div style="text-align:center;">
+        <div class="neu-box-sm" style="width:80px;height:80px;border-radius:10px;margin:0 auto 8px;"></div>
+        <span style="font-family:'Space Mono',monospace;font-size:11px;color:var(--cw-text-muted);">md · 10px</span>
+      </div>
+      <div style="text-align:center;">
+        <div class="neu-box-sm" style="width:80px;height:80px;border-radius:16px;margin:0 auto 8px;"></div>
+        <span style="font-family:'Space Mono',monospace;font-size:11px;color:var(--cw-text-muted);">lg · 16px</span>
+      </div>
+      <div style="text-align:center;">
+        <div class="neu-box-sm" style="width:80px;height:80px;border-radius:24px;margin:0 auto 8px;"></div>
+        <span style="font-family:'Space Mono',monospace;font-size:11px;color:var(--cw-text-muted);">xl · 24px</span>
+      </div>
+      <div style="text-align:center;">
+        <div class="neu-box-sm" style="width:80px;height:80px;border-radius:9999px;margin:0 auto 8px;"></div>
+        <span style="font-family:'Space Mono',monospace;font-size:11px;color:var(--cw-text-muted);">full · pill</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ COMPONENTS ═══════════ -->
+
+  <!-- C1: Buttons -->
+  <section class="ds-section" id="buttons">
+    <h2 class="section-title">Buttons & CTAs</h2>
+    <p class="section-desc">Buttons are extruded surfaces that press inward on click. Primary actions use gradient fills; secondary actions stay monochrome.</p>
+
+    <div class="component-label">Variants</div>
+    <div class="component-row" style="margin-bottom:32px;">
+      <button class="neu-btn-primary" style="padding:12px 28px;border-radius:12px;font-size:15px;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;">Primary</button>
+      <button class="neu-btn-accent" style="padding:12px 28px;border-radius:12px;font-size:15px;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;">Accent</button>
+      <button class="neu-btn" style="padding:12px 28px;font-size:15px;font-weight:600;color:var(--cw-text);">Secondary</button>
+      <button class="neu-btn" style="padding:12px 28px;font-size:15px;font-weight:600;color:var(--cw-text);border-radius:12px;box-shadow:none;background:transparent;">Ghost</button>
+      <button class="neu-btn" style="padding:12px 28px;font-size:15px;font-weight:600;color:#EF5350;background:linear-gradient(135deg,#EF5350,#E53935);color:white;border-radius:12px;">Destructive</button>
+    </div>
+
+    <div class="component-label">Sizes</div>
+    <div class="component-row" style="align-items:center;margin-bottom:32px;">
+      <button class="neu-btn-primary" style="padding:6px 14px;border-radius:8px;font-size:12px;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;">XS</button>
+      <button class="neu-btn-primary" style="padding:8px 18px;border-radius:10px;font-size:13px;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;">Small</button>
+      <button class="neu-btn-primary" style="padding:12px 28px;border-radius:12px;font-size:15px;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;">Medium</button>
+      <button class="neu-btn-primary" style="padding:16px 36px;border-radius:14px;font-size:16px;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;">Large</button>
+      <button class="neu-btn-primary" style="padding:18px 48px;border-radius:16px;font-size:17px;font-weight:700;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;">XL</button>
+    </div>
+
+    <div class="component-label">States</div>
+    <div class="component-row" style="margin-bottom:32px;">
+      <button class="neu-btn-primary" style="padding:12px 28px;border-radius:12px;font-size:15px;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;">Default</button>
+      <button class="neu-btn-primary" style="padding:12px 28px;border-radius:12px;font-size:15px;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;opacity:0.85;filter:brightness(1.1);">Hover</button>
+      <button style="padding:12px 28px;border-radius:12px;font-size:15px;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;background:linear-gradient(135deg,#4A7CFF,#3A6AEE);color:white;box-shadow:inset 2px 2px 4px rgba(0,0,0,0.2);">Pressed</button>
+      <button class="neu-btn-primary" style="padding:12px 28px;border-radius:12px;font-size:15px;font-weight:600;border:none;font-family:'DM Sans',sans-serif;opacity:0.5;cursor:not-allowed;">Disabled</button>
+      <button class="neu-btn-primary" style="padding:12px 28px;border-radius:12px;font-size:15px;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:8px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" style="animation:spin 1s linear infinite;"><path d="M12 2a10 10 0 0 1 10 10"/></svg>
+        Loading
+      </button>
+    </div>
+
+    <div class="component-label">With Icons</div>
+    <div class="component-row">
+      <button class="neu-btn-primary" style="padding:12px 24px;border-radius:12px;font-size:15px;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:8px;">
+        <svg width="16" height="16" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        New Project
+      </button>
+      <button class="neu-btn" style="padding:12px 24px;font-size:15px;font-weight:600;color:var(--cw-text);display:flex;align-items:center;gap:8px;">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+        Export
+      </button>
+      <button class="neu-btn" style="padding:12px;border-radius:12px;display:flex;align-items:center;justify-content:center;" aria-label="Settings">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+    <style>@keyframes spin { to { transform: rotate(360deg); } }</style>
+  </section>
+
+  <!-- C2: Forms -->
+  <section class="ds-section" id="forms">
+    <h2 class="section-title">Form Inputs</h2>
+    <p class="section-desc">Inputs are inset surfaces — they feel like wells carved into the interface. Focus brings a primary ring; errors use the accent red.</p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:720px;margin-bottom:32px;">
+      <div>
+        <label style="font-size:13px;font-weight:600;display:block;margin-bottom:8px;">Project Name</label>
+        <input class="neu-input" style="width:100%;" placeholder="Enter project name" value="Riverside Tower">
+        <p style="font-size:12px;color:var(--cw-text-muted);margin:6px 0 0;">The display name for this project</p>
+      </div>
+      <div>
+        <label style="font-size:13px;font-weight:600;display:block;margin-bottom:8px;">Location</label>
+        <input class="neu-input" style="width:100%;" placeholder="City, Country">
+      </div>
+      <div>
+        <label style="font-size:13px;font-weight:600;display:block;margin-bottom:8px;">Budget (Error)</label>
+        <input class="neu-input" style="width:100%;box-shadow:inset 3px 3px 6px var(--cw-shadow-dark),inset -3px -3px 6px var(--cw-shadow-light),0 0 0 2px #EF5350;" value="">
+        <p style="font-size:12px;color:#EF5350;margin:6px 0 0;">Budget is required</p>
+      </div>
+      <div>
+        <label style="font-size:13px;font-weight:600;display:block;margin-bottom:8px;">Disabled</label>
+        <input class="neu-input" style="width:100%;opacity:0.5;cursor:not-allowed;" disabled value="Read only">
+      </div>
+    </div>
+
+    <div style="max-width:720px;margin-bottom:32px;">
+      <label style="font-size:13px;font-weight:600;display:block;margin-bottom:8px;">Description</label>
+      <textarea class="neu-input" style="width:100%;min-height:100px;resize:vertical;" placeholder="Describe the project scope and objectives..."></textarea>
+    </div>
+
+    <div style="max-width:720px;margin-bottom:32px;">
+      <label style="font-size:13px;font-weight:600;display:block;margin-bottom:8px;">Project Type</label>
+      <select class="neu-input" style="width:100%;max-width:360px;cursor:pointer;">
+        <option>Residential</option>
+        <option>Commercial</option>
+        <option>Industrial</option>
+        <option>Infrastructure</option>
+      </select>
+    </div>
+
+    <div class="component-label">Checkboxes & Radios</div>
+    <div style="display:flex;gap:32px;flex-wrap:wrap;margin-bottom:32px;">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;">
+          <div class="neu-inset" style="width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;">
+            <svg width="14" height="14" fill="#4A7CFF" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+          </div>
+          Foundation work
+        </label>
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;">
+          <div class="neu-inset" style="width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;"></div>
+          Structural framing
+        </label>
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;">
+          <div class="neu-inset" style="width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;">
+            <svg width="14" height="14" fill="#4A7CFF" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+          </div>
+          Electrical
+        </label>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;">
+          <div class="neu-inset" style="width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;">
+            <div style="width:12px;height:12px;border-radius:50%;background:#4A7CFF;"></div>
+          </div>
+          New construction
+        </label>
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;">
+          <div class="neu-inset" style="width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;"></div>
+          Renovation
+        </label>
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:14px;">
+          <div class="neu-inset" style="width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;"></div>
+          Demolition
+        </label>
+      </div>
+    </div>
+
+    <div class="component-label">Toggles</div>
+    <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="neu-toggle active" onclick="this.classList.toggle('active')"><div class="thumb"></div></div>
+        <span style="font-size:14px;">Active notifications</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="neu-toggle" onclick="this.classList.toggle('active')"><div class="thumb"></div></div>
+        <span style="font-size:14px;">Auto-scheduling</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- C3: Cards -->
+  <section class="ds-section" id="cards">
+    <h2 class="section-title">Cards</h2>
+    <p class="section-desc">Cards are the primary container. They rise from the surface with soft outer shadows — never use borders on neumorphic cards.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;margin-bottom:32px;">
+      <!-- Basic Card -->
+      <div class="card-neu" style="padding:24px;">
+        <div style="width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#4A7CFF,#7C5CFC);display:flex;align-items:center;justify-content:center;margin-bottom:16px;">
+          <svg width="24" height="24" fill="white" viewBox="0 0 24 24"><path d="M3 21V9l9-7 9 7v12H3z"/></svg>
+        </div>
+        <h3 style="font-family:'Fraunces',serif;font-size:18px;font-weight:600;margin:0 0 8px;">Residential Tower</h3>
+        <p style="font-size:14px;color:var(--cw-text-muted);line-height:1.6;margin:0 0 16px;">42-story mixed-use development in the downtown core with sustainable design features.</p>
+        <div style="display:flex;gap:8px;">
+          <span class="badge-neu" style="font-size:11px;padding:4px 10px;color:#4A7CFF;">In Progress</span>
+          <span class="badge-neu" style="font-size:11px;padding:4px 10px;color:#34C77B;">On Budget</span>
+        </div>
+      </div>
+
+      <!-- Stat Card -->
+      <div class="card-neu" style="padding:24px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <span style="font-size:13px;color:var(--cw-text-muted);font-weight:500;">Active Projects</span>
+          <div class="neu-box-sm" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:10px;">
+            <svg width="18" height="18" fill="none" stroke="#4A7CFF" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </div>
+        </div>
+        <div style="font-family:'Fraunces',serif;font-size:36px;font-weight:700;margin:0 0 4px;">24</div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span style="font-size:13px;color:#34C77B;font-weight:600;">+12%</span>
+          <span style="font-size:12px;color:var(--cw-text-muted);">vs last quarter</span>
+        </div>
+      </div>
+
+      <!-- Feature Card -->
+      <div class="card-neu" style="padding:24px;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+          <div class="neu-inset" style="width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;">
+            <svg width="24" height="24" fill="none" stroke="#FF6B5A" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
+          </div>
+          <div>
+            <h3 style="font-family:'Fraunces',serif;font-size:16px;font-weight:600;margin:0;">Blueprint Sync</h3>
+            <p style="font-size:12px;color:var(--cw-text-muted);margin:0;">Real-time collaboration</p>
+          </div>
+        </div>
+        <p style="font-size:14px;color:var(--cw-text-muted);line-height:1.6;margin:0;">Keep all team members synced with live blueprint updates and version control.</p>
+      </div>
+    </div>
+
+    <!-- Horizontal Card -->
+    <div class="card-neu" style="padding:24px;display:flex;gap:24px;align-items:center;max-width:600px;">
+      <div class="neu-inset-lg" style="width:100px;height:100px;min-width:100px;border-radius:16px;display:flex;align-items:center;justify-content:center;">
+        <svg width="40" height="40" fill="none" stroke="#7C5CFC" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 21h18M9 8h1M9 12h1M9 16h1M14 8h1M14 12h1M14 16h1M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/></svg>
+      </div>
+      <div>
+        <h3 style="font-family:'Fraunces',serif;font-size:18px;font-weight:600;margin:0 0 6px;">Westfield Complex</h3>
+        <p style="font-size:14px;color:var(--cw-text-muted);line-height:1.5;margin:0 0 12px;">Phase 2 of the commercial development — structural work begins next month.</p>
+        <button class="neu-btn" style="padding:8px 16px;font-size:13px;font-weight:600;color:#4A7CFF;">View Details →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- C4: Navigation -->
+  <section class="ds-section" id="navigation">
+    <h2 class="section-title">Navigation</h2>
+    <p class="section-desc">Navigation uses inset highlights for active states. The sidebar pattern is native to this system; top bars are secondary.</p>
+
+    <div class="component-label">Top Navbar</div>
+    <div class="neu-box" style="padding:16px 24px;display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;">
+      <div style="display:flex;align-items:center;gap:24px;">
+        <span style="font-family:'Fraunces',serif;font-weight:700;font-size:18px;">ColdWall</span>
+        <div style="display:flex;gap:4px;">
+          <span style="padding:8px 16px;border-radius:10px;font-size:14px;font-weight:600;color:#4A7CFF;background:var(--cw-bg);box-shadow:inset 2px 2px 4px var(--cw-shadow-dark),inset -2px -2px 4px var(--cw-shadow-light);">Dashboard</span>
+          <span style="padding:8px 16px;border-radius:10px;font-size:14px;color:var(--cw-text-muted);cursor:pointer;">Projects</span>
+          <span style="padding:8px 16px;border-radius:10px;font-size:14px;color:var(--cw-text-muted);cursor:pointer;">Reports</span>
+          <span style="padding:8px 16px;border-radius:10px;font-size:14px;color:var(--cw-text-muted);cursor:pointer;">Team</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button class="neu-btn" style="padding:8px;border-radius:10px;" aria-label="Notifications">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </button>
+        <div class="neu-box-sm" style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#4A7CFF,#7C5CFC);display:flex;align-items:center;justify-content:center;">
+          <span style="color:white;font-size:14px;font-weight:600;">JD</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="component-label">Sidebar Nav</div>
+    <div class="neu-box" style="width:240px;padding:16px;border-radius:20px;">
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:var(--cw-bg);box-shadow:inset 3px 3px 6px var(--cw-shadow-dark),inset -3px -3px 6px var(--cw-shadow-light);color:#4A7CFF;font-weight:600;font-size:14px;">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Overview
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;color:var(--cw-text-muted);font-size:14px;cursor:pointer;">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 21h18M9 8h1M9 12h1M9 16h1M14 8h1M14 12h1M14 16h1M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/></svg>
+          Projects
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;color:var(--cw-text-muted);font-size:14px;cursor:pointer;">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Team
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;color:var(--cw-text-muted);font-size:14px;cursor:pointer;">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
+          Documents
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C5: Badges -->
+  <section class="ds-section" id="badges">
+    <h2 class="section-title">Badges & Tags</h2>
+    <p class="section-desc">Badges are small extruded pills. Use semantic colors for status; neutral for metadata.</p>
+
+    <div class="component-label">Semantic Variants</div>
+    <div class="component-row" style="margin-bottom:24px;">
+      <span class="badge-neu" style="color:var(--cw-text);">Default</span>
+      <span class="badge-neu" style="color:#4A7CFF;">Primary</span>
+      <span class="badge-neu" style="color:#34C77B;">Success</span>
+      <span class="badge-neu" style="color:#FFB74D;">Warning</span>
+      <span class="badge-neu" style="color:#EF5350;">Error</span>
+      <span class="badge-neu" style="color:#42A5F5;">Info</span>
+    </div>
+
+    <div class="component-label">With Dot Indicators</div>
+    <div class="component-row" style="margin-bottom:24px;">
+      <span class="badge-neu" style="color:#34C77B;"><span style="width:6px;height:6px;border-radius:50%;background:#34C77B;display:inline-block;"></span> On Track</span>
+      <span class="badge-neu" style="color:#FFB74D;"><span style="width:6px;height:6px;border-radius:50%;background:#FFB74D;display:inline-block;"></span> At Risk</span>
+      <span class="badge-neu" style="color:#EF5350;"><span style="width:6px;height:6px;border-radius:50%;background:#EF5350;display:inline-block;"></span> Delayed</span>
+    </div>
+
+    <div class="component-label">Sizes</div>
+    <div class="component-row">
+      <span class="badge-neu" style="font-size:10px;padding:3px 8px;color:#4A7CFF;">Small</span>
+      <span class="badge-neu" style="color:#4A7CFF;">Medium</span>
+      <span class="badge-neu" style="font-size:14px;padding:8px 18px;color:#4A7CFF;">Large</span>
+    </div>
+  </section>
+
+  <!-- C6: Tabs -->
+  <section class="ds-section" id="tabs">
+    <h2 class="section-title">Tabs</h2>
+    <p class="section-desc">Tabs use inset backgrounds for active state — the selected tab looks pressed into the surface. Pill and underline variants.</p>
+
+    <div class="component-label">Pill Tabs (Neumorphic)</div>
+    <div class="neu-box" style="display:inline-flex;gap:4px;padding:6px;border-radius:16px;margin-bottom:32px;">
+      <div class="tab-item active" onclick="switchTab(this)">Overview</div>
+      <div class="tab-item" onclick="switchTab(this)">Timeline</div>
+      <div class="tab-item" onclick="switchTab(this)">Budget</div>
+      <div class="tab-item" onclick="switchTab(this)">Documents</div>
+    </div>
+
+    <div class="component-label">Underline Tabs</div>
+    <div style="display:flex;gap:0;border-bottom:2px solid var(--cw-border);margin-bottom:32px;">
+      <div style="padding:12px 20px;font-size:14px;font-weight:600;color:#4A7CFF;border-bottom:2px solid #4A7CFF;margin-bottom:-2px;cursor:pointer;">Details</div>
+      <div style="padding:12px 20px;font-size:14px;color:var(--cw-text-muted);cursor:pointer;">Specifications</div>
+      <div style="padding:12px 20px;font-size:14px;color:var(--cw-text-muted);cursor:pointer;">Materials</div>
+      <div style="padding:12px 20px;font-size:14px;color:var(--cw-text-disabled);cursor:not-allowed;">Archived</div>
+    </div>
+  </section>
+
+  <!-- C7: Table -->
+  <section class="ds-section" id="table">
+    <h2 class="section-title">Table</h2>
+    <p class="section-desc">Tables sit inside neumorphic containers. Rows use subtle hover states; status columns use badges.</p>
+
+    <div class="card-neu" style="padding:0;overflow:hidden;">
+      <table style="width:100%;border-collapse:collapse;font-size:14px;">
+        <thead>
+          <tr style="background:rgba(0,0,0,0.03);">
+            <th style="padding:14px 20px;text-align:left;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;color:var(--cw-text-muted);">Project</th>
+            <th style="padding:14px 20px;text-align:left;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;color:var(--cw-text-muted);">Manager</th>
+            <th style="padding:14px 20px;text-align:left;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;color:var(--cw-text-muted);">Status</th>
+            <th style="padding:14px 20px;text-align:right;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:0.5px;color:var(--cw-text-muted);">Budget</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-top:1px solid var(--cw-border);">
+            <td style="padding:14px 20px;font-weight:500;">Riverside Tower</td>
+            <td style="padding:14px 20px;color:var(--cw-text-muted);">Sarah Chen</td>
+            <td style="padding:14px 20px;"><span class="badge-neu" style="font-size:11px;padding:4px 10px;color:#34C77B;"><span style="width:5px;height:5px;border-radius:50%;background:#34C77B;display:inline-block;"></span> On Track</span></td>
+            <td style="padding:14px 20px;text-align:right;font-family:'Space Mono',monospace;font-size:13px;">$4.2M</td>
+          </tr>
+          <tr style="border-top:1px solid var(--cw-border);">
+            <td style="padding:14px 20px;font-weight:500;">Metro Station B</td>
+            <td style="padding:14px 20px;color:var(--cw-text-muted);">James Okoro</td>
+            <td style="padding:14px 20px;"><span class="badge-neu" style="font-size:11px;padding:4px 10px;color:#FFB74D;"><span style="width:5px;height:5px;border-radius:50%;background:#FFB74D;display:inline-block;"></span> At Risk</span></td>
+            <td style="padding:14px 20px;text-align:right;font-family:'Space Mono',monospace;font-size:13px;">$18.7M</td>
+          </tr>
+          <tr style="border-top:1px solid var(--cw-border);">
+            <td style="padding:14px 20px;font-weight:500;">Greenfield Campus</td>
+            <td style="padding:14px 20px;color:var(--cw-text-muted);">Mira Patel</td>
+            <td style="padding:14px 20px;"><span class="badge-neu" style="font-size:11px;padding:4px 10px;color:#34C77B;"><span style="width:5px;height:5px;border-radius:50%;background:#34C77B;display:inline-block;"></span> On Track</span></td>
+            <td style="padding:14px 20px;text-align:right;font-family:'Space Mono',monospace;font-size:13px;">$7.8M</td>
+          </tr>
+          <tr style="border-top:1px solid var(--cw-border);">
+            <td style="padding:14px 20px;font-weight:500;">Harbor Bridge</td>
+            <td style="padding:14px 20px;color:var(--cw-text-muted);">Tom Reyes</td>
+            <td style="padding:14px 20px;"><span class="badge-neu" style="font-size:11px;padding:4px 10px;color:#EF5350;"><span style="width:5px;height:5px;border-radius:50%;background:#EF5350;display:inline-block;"></span> Delayed</span></td>
+            <td style="padding:14px 20px;text-align:right;font-family:'Space Mono',monospace;font-size:13px;">$32.1M</td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="padding:14px 20px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--cw-border);">
+        <span style="font-size:13px;color:var(--cw-text-muted);">Showing 1-4 of 24</span>
+        <div style="display:flex;gap:6px;">
+          <button class="neu-btn" style="padding:6px 12px;font-size:13px;color:var(--cw-text-muted);">Prev</button>
+          <button class="neu-btn" style="padding:6px 12px;font-size:13px;font-weight:600;color:#4A7CFF;">1</button>
+          <button class="neu-btn" style="padding:6px 12px;font-size:13px;color:var(--cw-text-muted);">2</button>
+          <button class="neu-btn" style="padding:6px 12px;font-size:13px;color:var(--cw-text-muted);">3</button>
+          <button class="neu-btn" style="padding:6px 12px;font-size:13px;color:var(--cw-text-muted);">Next</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C8: Modals -->
+  <section class="ds-section" id="modals">
+    <h2 class="section-title">Modals & Dialogs</h2>
+    <p class="section-desc">Modals use the heaviest shadow level and backdrop blur. They scale in from 95% with a fade.</p>
+
+    <div class="component-row">
+      <button class="neu-btn-primary" style="padding:12px 28px;border-radius:12px;font-size:15px;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;" onclick="document.getElementById('modal1').classList.add('open')">Open Modal</button>
+      <button class="neu-btn" style="padding:12px 28px;font-size:15px;font-weight:600;color:var(--cw-text);" onclick="document.getElementById('modal2').classList.add('open')">Confirm Dialog</button>
+    </div>
+  </section>
+
+  <!-- ═══════════ SAMPLES ═══════════ -->
+
+  <!-- S1: Dashboard -->
+  <section class="ds-section" id="sample-dashboard">
+    <h2 class="section-title">Sample: Dashboard</h2>
+    <p class="section-desc">A construction project management dashboard with KPI stats, progress tracking, and activity feed.</p>
+
+    <div class="card-neu" style="padding:0;overflow:hidden;border-radius:24px;">
+      <!-- Dashboard Top -->
+      <div style="padding:24px 28px;display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <h3 style="font-family:'Fraunces',serif;font-size:22px;font-weight:700;margin:0 0 4px;">Project Overview</h3>
+          <p style="font-size:13px;color:var(--cw-text-muted);margin:0;">March 2026 · 24 active projects</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="neu-btn" style="padding:8px 16px;font-size:13px;font-weight:500;color:var(--cw-text-muted);">This Week</button>
+          <button class="neu-btn-primary" style="padding:8px 16px;border-radius:10px;font-size:13px;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;">+ New Project</button>
+        </div>
+      </div>
+
+      <!-- Stats Row -->
+      <div style="padding:0 28px 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;">
+        <div class="neu-box" style="padding:20px;">
+          <div style="font-size:12px;color:var(--cw-text-muted);margin-bottom:8px;">Total Revenue</div>
+          <div style="font-family:'Fraunces',serif;font-size:28px;font-weight:700;">$12.4M</div>
+          <div style="font-size:12px;color:#34C77B;font-weight:600;margin-top:4px;">↑ 8.2%</div>
+        </div>
+        <div class="neu-box" style="padding:20px;">
+          <div style="font-size:12px;color:var(--cw-text-muted);margin-bottom:8px;">Active Workers</div>
+          <div style="font-family:'Fraunces',serif;font-size:28px;font-weight:700;">1,247</div>
+          <div style="font-size:12px;color:#34C77B;font-weight:600;margin-top:4px;">↑ 3.1%</div>
+        </div>
+        <div class="neu-box" style="padding:20px;">
+          <div style="font-size:12px;color:var(--cw-text-muted);margin-bottom:8px;">Completion Rate</div>
+          <div style="font-family:'Fraunces',serif;font-size:28px;font-weight:700;">87%</div>
+          <div style="font-size:12px;color:#FFB74D;font-weight:600;margin-top:4px;">→ 0%</div>
+        </div>
+        <div class="neu-box" style="padding:20px;">
+          <div style="font-size:12px;color:var(--cw-text-muted);margin-bottom:8px;">Safety Score</div>
+          <div style="font-family:'Fraunces',serif;font-size:28px;font-weight:700;">96</div>
+          <div style="font-size:12px;color:#34C77B;font-weight:600;margin-top:4px;">↑ 2.4%</div>
+        </div>
+      </div>
+
+      <!-- Chart Area -->
+      <div style="padding:0 28px 24px;">
+        <div class="neu-inset-lg" style="padding:24px;height:200px;display:flex;align-items:end;gap:12px;">
+          <div style="flex:1;display:flex;align-items:end;gap:8px;height:100%;">
+            <div style="flex:1;background:linear-gradient(180deg,#4A7CFF,#7C5CFC);border-radius:8px 8px 0 0;height:60%;opacity:0.8;"></div>
+            <div style="flex:1;background:linear-gradient(180deg,#4A7CFF,#7C5CFC);border-radius:8px 8px 0 0;height:75%;opacity:0.85;"></div>
+            <div style="flex:1;background:linear-gradient(180deg,#4A7CFF,#7C5CFC);border-radius:8px 8px 0 0;height:45%;opacity:0.7;"></div>
+            <div style="flex:1;background:linear-gradient(180deg,#4A7CFF,#7C5CFC);border-radius:8px 8px 0 0;height:90%;"></div>
+            <div style="flex:1;background:linear-gradient(180deg,#4A7CFF,#7C5CFC);border-radius:8px 8px 0 0;height:70%;opacity:0.8;"></div>
+            <div style="flex:1;background:linear-gradient(180deg,#FF6B5A,#FF8A65);border-radius:8px 8px 0 0;height:55%;opacity:0.8;"></div>
+            <div style="flex:1;background:linear-gradient(180deg,#4ECDC4,#34C77B);border-radius:8px 8px 0 0;height:82%;opacity:0.85;"></div>
+            <div style="flex:1;background:linear-gradient(180deg,#4A7CFF,#7C5CFC);border-radius:8px 8px 0 0;height:68%;opacity:0.8;"></div>
+            <div style="flex:1;background:linear-gradient(180deg,#4A7CFF,#7C5CFC);border-radius:8px 8px 0 0;height:95%;"></div>
+            <div style="flex:1;background:linear-gradient(180deg,#4ECDC4,#34C77B);border-radius:8px 8px 0 0;height:50%;opacity:0.75;"></div>
+            <div style="flex:1;background:linear-gradient(180deg,#4A7CFF,#7C5CFC);border-radius:8px 8px 0 0;height:78%;opacity:0.85;"></div>
+            <div style="flex:1;background:linear-gradient(180deg,#FF6B5A,#FF8A65);border-radius:8px 8px 0 0;height:40%;opacity:0.7;"></div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;padding:8px 0;font-size:11px;color:var(--cw-text-muted);font-family:'Space Mono',monospace;">
+          <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+        </div>
+      </div>
+
+      <!-- Activity -->
+      <div style="padding:0 28px 28px;">
+        <div class="component-label" style="margin-bottom:16px;">Recent Activity</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="neu-box-sm" style="padding:14px 18px;display:flex;align-items:center;gap:14px;">
+            <div style="width:8px;height:8px;border-radius:50%;background:#34C77B;"></div>
+            <span style="font-size:14px;flex:1;"><strong>Riverside Tower</strong> — Phase 3 inspection passed</span>
+            <span style="font-size:12px;color:var(--cw-text-muted);font-family:'Space Mono',monospace;">2h ago</span>
+          </div>
+          <div class="neu-box-sm" style="padding:14px 18px;display:flex;align-items:center;gap:14px;">
+            <div style="width:8px;height:8px;border-radius:50%;background:#FFB74D;"></div>
+            <span style="font-size:14px;flex:1;"><strong>Metro Station B</strong> — Material delivery delayed</span>
+            <span style="font-size:12px;color:var(--cw-text-muted);font-family:'Space Mono',monospace;">5h ago</span>
+          </div>
+          <div class="neu-box-sm" style="padding:14px 18px;display:flex;align-items:center;gap:14px;">
+            <div style="width:8px;height:8px;border-radius:50%;background:#4A7CFF;"></div>
+            <span style="font-size:14px;flex:1;"><strong>Greenfield Campus</strong> — Blueprint v2.4 uploaded</span>
+            <span style="font-size:12px;color:var(--cw-text-muted);font-family:'Space Mono',monospace;">1d ago</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S2: Home Page -->
+  <section class="ds-section" id="sample-home">
+    <h2 class="section-title">Sample: Home Page</h2>
+    <p class="section-desc">A marketing landing page for an architecture SaaS product using the Cold Wall design language.</p>
+
+    <div class="card-neu" style="overflow:hidden;border-radius:24px;">
+      <!-- Hero -->
+      <div style="padding:64px 48px;text-align:center;background:linear-gradient(135deg,rgba(74,124,255,0.06),rgba(124,92,252,0.06));">
+        <div class="badge-neu" style="margin-bottom:24px;color:#4A7CFF;">Now in Beta</div>
+        <h1 style="font-family:'Fraunces',serif;font-size:42px;font-weight:700;letter-spacing:-1.5px;margin:0 0 16px;line-height:1.15;">Build smarter.<br>Manage better.</h1>
+        <p style="font-size:17px;color:var(--cw-text-muted);max-width:520px;margin:0 auto 32px;line-height:1.6;">The construction management platform that brings your blueprints, budgets, and teams together in one place.</p>
+        <div style="display:flex;gap:12px;justify-content:center;">
+          <button class="neu-btn-primary" style="padding:14px 32px;border-radius:14px;font-size:16px;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;">Start Free Trial</button>
+          <button class="neu-btn" style="padding:14px 32px;font-size:16px;font-weight:600;color:var(--cw-text);">Watch Demo</button>
+        </div>
+      </div>
+
+      <!-- Features -->
+      <div style="padding:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;">
+        <div class="neu-box" style="padding:28px;text-align:center;">
+          <div style="width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#4A7CFF,#7C5CFC);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+            <svg width="28" height="28" fill="white" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+          </div>
+          <h3 style="font-family:'Fraunces',serif;font-size:18px;font-weight:600;margin:0 0 8px;">Blueprint Sync</h3>
+          <p style="font-size:14px;color:var(--cw-text-muted);line-height:1.5;margin:0;">Real-time collaboration on blueprints with version history.</p>
+        </div>
+        <div class="neu-box" style="padding:28px;text-align:center;">
+          <div style="width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#FF6B5A,#FF8A65);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+            <svg width="28" height="28" fill="white" viewBox="0 0 24 24"><path d="M12 20V10M18 20V4M6 20v-4"/></svg>
+          </div>
+          <h3 style="font-family:'Fraunces',serif;font-size:18px;font-weight:600;margin:0 0 8px;">Budget Tracking</h3>
+          <p style="font-size:14px;color:var(--cw-text-muted);line-height:1.5;margin:0;">Track costs against estimates with real-time variance alerts.</p>
+        </div>
+        <div class="neu-box" style="padding:28px;text-align:center;">
+          <div style="width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,#4ECDC4,#34C77B);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+            <svg width="28" height="28" fill="white" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 7a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg>
+          </div>
+          <h3 style="font-family:'Fraunces',serif;font-size:18px;font-weight:600;margin:0 0 8px;">Team Hub</h3>
+          <p style="font-size:14px;color:var(--cw-text-muted);line-height:1.5;margin:0;">Coordinate across contractors, architects, and site managers.</p>
+        </div>
+      </div>
+
+      <!-- Pricing -->
+      <div style="padding:48px;background:linear-gradient(135deg,rgba(74,124,255,0.04),rgba(124,92,252,0.04));">
+        <h2 style="font-family:'Fraunces',serif;font-size:28px;font-weight:700;text-align:center;margin:0 0 8px;">Simple Pricing</h2>
+        <p style="font-size:15px;color:var(--cw-text-muted);text-align:center;margin:0 0 32px;">Start free, scale as you build.</p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:800px;margin:0 auto;">
+          <div class="neu-box" style="padding:28px;text-align:center;">
+            <div style="font-size:13px;font-weight:600;color:var(--cw-text-muted);margin-bottom:8px;">STARTER</div>
+            <div style="font-family:'Fraunces',serif;font-size:32px;font-weight:700;margin-bottom:4px;">Free</div>
+            <div style="font-size:13px;color:var(--cw-text-muted);margin-bottom:20px;">Up to 3 projects</div>
+            <button class="neu-btn" style="width:100%;padding:10px;font-size:14px;font-weight:600;color:var(--cw-text);">Get Started</button>
+          </div>
+          <div style="padding:28px;text-align:center;background:linear-gradient(135deg,#4A7CFF,#3A6AEE);border-radius:20px;color:white;box-shadow:0 8px 32px rgba(74,124,255,0.3);">
+            <div style="font-size:13px;font-weight:600;opacity:0.8;margin-bottom:8px;">PRO</div>
+            <div style="font-family:'Fraunces',serif;font-size:32px;font-weight:700;margin-bottom:4px;">$49</div>
+            <div style="font-size:13px;opacity:0.8;margin-bottom:20px;">per seat / month</div>
+            <button style="width:100%;padding:10px;font-size:14px;font-weight:600;background:white;color:#4A7CFF;border:none;border-radius:12px;cursor:pointer;font-family:'DM Sans',sans-serif;">Start Trial</button>
+          </div>
+          <div class="neu-box" style="padding:28px;text-align:center;">
+            <div style="font-size:13px;font-weight:600;color:var(--cw-text-muted);margin-bottom:8px;">ENTERPRISE</div>
+            <div style="font-family:'Fraunces',serif;font-size:32px;font-weight:700;margin-bottom:4px;">Custom</div>
+            <div style="font-size:13px;color:var(--cw-text-muted);margin-bottom:20px;">Unlimited everything</div>
+            <button class="neu-btn" style="width:100%;padding:10px;font-size:14px;font-weight:600;color:var(--cw-text);">Contact Sales</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div style="padding:32px 48px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--cw-border);">
+        <span style="font-family:'Fraunces',serif;font-weight:700;">Cold Wall</span>
+        <span style="font-size:13px;color:var(--cw-text-muted);">© 2026 Cold Wall Inc.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- S3: Auth -->
+  <section class="ds-section" id="sample-auth">
+    <h2 class="section-title">Sample: Authentication</h2>
+    <p class="section-desc">Sign in / sign up flow with a branded panel and neumorphic form inputs.</p>
+
+    <div class="card-neu" style="display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border-radius:24px;min-height:500px;">
+      <!-- Brand Panel -->
+      <div style="background:linear-gradient(135deg,#2D3142,#3D4558);padding:48px;display:flex;flex-direction:column;justify-content:center;color:white;">
+        <div style="width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;margin-bottom:24px;">
+          <svg width="24" height="24" fill="white" viewBox="0 0 24 24"><path d="M3 21V9l9-7 9 7v12H3z"/></svg>
+        </div>
+        <h2 style="font-family:'Fraunces',serif;font-size:32px;font-weight:700;margin:0 0 12px;line-height:1.2;">Welcome to<br>Cold Wall</h2>
+        <p style="font-size:15px;opacity:0.7;line-height:1.6;margin:0;">Your construction management command center. Build with confidence.</p>
+      </div>
+
+      <!-- Form Panel -->
+      <div style="padding:48px;display:flex;flex-direction:column;justify-content:center;">
+        <h3 style="font-family:'Fraunces',serif;font-size:24px;font-weight:600;margin:0 0 8px;">Sign In</h3>
+        <p style="font-size:14px;color:var(--cw-text-muted);margin:0 0 28px;">Welcome back — enter your credentials below.</p>
+
+        <div style="margin-bottom:20px;">
+          <label style="font-size:13px;font-weight:600;display:block;margin-bottom:8px;">Email</label>
+          <input class="neu-input" style="width:100%;" placeholder="you@company.com">
+        </div>
+        <div style="margin-bottom:12px;">
+          <label style="font-size:13px;font-weight:600;display:block;margin-bottom:8px;">Password</label>
+          <input class="neu-input" style="width:100%;" type="password" placeholder="••••••••">
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+            <div class="neu-inset" style="width:20px;height:20px;border-radius:5px;display:flex;align-items:center;justify-content:center;">
+              <svg width="12" height="12" fill="#4A7CFF" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+            </div>
+            Remember me
+          </label>
+          <a style="font-size:13px;color:#4A7CFF;text-decoration:none;font-weight:500;cursor:pointer;">Forgot password?</a>
+        </div>
+        <button class="neu-btn-primary" style="width:100%;padding:14px;border-radius:14px;font-size:16px;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;margin-bottom:20px;">Sign In</button>
+        <div style="text-align:center;font-size:13px;color:var(--cw-text-muted);margin-bottom:20px;">or continue with</div>
+        <div style="display:flex;gap:12px;">
+          <button class="neu-btn" style="flex:1;padding:12px;font-size:14px;font-weight:500;color:var(--cw-text);display:flex;align-items:center;justify-content:center;gap:8px;">
+            <svg width="18" height="18" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+            Google
+          </button>
+          <button class="neu-btn" style="flex:1;padding:12px;font-size:14px;font-weight:500;color:var(--cw-text);display:flex;align-items:center;justify-content:center;gap:8px;">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </button>
+        </div>
+        <p style="text-align:center;font-size:13px;color:var(--cw-text-muted);margin:20px 0 0;">Don't have an account? <a style="color:#4A7CFF;text-decoration:none;font-weight:600;cursor:pointer;">Sign Up</a></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Modal 1: Standard -->
+<div class="modal-overlay" id="modal1">
+  <div class="modal-content">
+    <h3 style="font-family:'Fraunces',serif;font-size:22px;font-weight:600;margin:0 0 8px;">New Project</h3>
+    <p style="font-size:14px;color:var(--cw-text-muted);margin:0 0 24px;">Create a new construction project with basic details.</p>
+    <div style="margin-bottom:16px;">
+      <label style="font-size:13px;font-weight:600;display:block;margin-bottom:8px;">Project Name</label>
+      <input class="neu-input" style="width:100%;" placeholder="Enter project name">
+    </div>
+    <div style="margin-bottom:24px;">
+      <label style="font-size:13px;font-weight:600;display:block;margin-bottom:8px;">Location</label>
+      <input class="neu-input" style="width:100%;" placeholder="City, Country">
+    </div>
+    <div style="display:flex;gap:12px;justify-content:flex-end;">
+      <button class="neu-btn" style="padding:10px 24px;font-size:14px;font-weight:600;color:var(--cw-text);" onclick="document.getElementById('modal1').classList.remove('open')">Cancel</button>
+      <button class="neu-btn-primary" style="padding:10px 24px;border-radius:12px;font-size:14px;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;">Create</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal 2: Confirm -->
+<div class="modal-overlay" id="modal2">
+  <div class="modal-content" style="text-align:center;">
+    <div style="width:56px;height:56px;border-radius:50%;background:#FDECEC;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+      <svg width="28" height="28" fill="none" stroke="#EF5350" stroke-width="2" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+    </div>
+    <h3 style="font-family:'Fraunces',serif;font-size:20px;font-weight:600;margin:0 0 8px;">Delete Project?</h3>
+    <p style="font-size:14px;color:var(--cw-text-muted);margin:0 0 24px;">This action cannot be undone. All data associated with this project will be permanently removed.</p>
+    <div style="display:flex;gap:12px;justify-content:center;">
+      <button class="neu-btn" style="padding:10px 24px;font-size:14px;font-weight:600;color:var(--cw-text);" onclick="document.getElementById('modal2').classList.remove('open')">Cancel</button>
+      <button style="padding:10px 24px;border-radius:12px;font-size:14px;font-weight:600;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;background:linear-gradient(135deg,#EF5350,#E53935);color:white;box-shadow:4px 4px 8px var(--cw-shadow-dark),-4px -4px 8px var(--cw-shadow-light);">Delete</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Dark mode toggle
+function toggleDark() {
+  document.documentElement.classList.toggle('dark');
+  const isDark = document.documentElement.classList.contains('dark');
+  document.getElementById('sunIcon').style.display = isDark ? 'none' : 'block';
+  document.getElementById('moonIcon').style.display = isDark ? 'block' : 'none';
+}
+
+// Sidebar toggle (mobile)
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('open');
+}
+
+// Sidebar navigation
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const target = document.getElementById(item.dataset.section);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // Close sidebar on mobile
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('sidebarOverlay').classList.remove('open');
+    }
+  });
+});
+
+// Scroll spy
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      const active = document.querySelector(`[data-section="${entry.target.id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { threshold: 0.15, rootMargin: '-80px 0px -60% 0px' });
+
+document.querySelectorAll('.ds-section[id]').forEach(s => observer.observe(s));
+
+// Tab switching
+function switchTab(el) {
+  el.parentElement.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// Copy swatch color
+function copySwatch(el, color) {
+  navigator.clipboard.writeText(color).then(() => {
+    const orig = el.innerHTML;
+    el.innerHTML = 'Copied!';
+    setTimeout(() => { el.innerHTML = orig; }, 1000);
+  });
+}
+
+// Close modals on overlay click
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', (e) => {
+    if (e.target === m) m.classList.remove('open');
+  });
+});
+</script>
+
+</body>
+</html>

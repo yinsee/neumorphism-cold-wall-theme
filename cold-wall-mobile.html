@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=480, initial-scale=1.0">
+<title>Cold Wall — Mobile Design System</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Space+Mono:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cw-bg: #E0E5EC;
+    --cw-shadow-dark: #b8bec7;
+    --cw-shadow-light: #ffffff;
+    --cw-primary: #4A7CFF;
+    --cw-accent: #FF6B5A;
+    --cw-text: #2D3142;
+    --cw-text-muted: #7A8599;
+    --cw-border: #CBD2DC;
+    --cw-success: #34C77B;
+    --cw-warning: #FFB74D;
+    --cw-error: #EF5350;
+    --cw-info: #42A5F5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #C8CDD5;
+    color: var(--cw-text);
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px 0;
+  }
+  .device-frame {
+    width: 480px;
+    max-width: 480px;
+    min-height: 100vh;
+    background: var(--cw-bg);
+    border-radius: 32px;
+    box-shadow: 20px 20px 40px #a8adb5, -20px -20px 40px #ffffff;
+    overflow: hidden;
+    position: relative;
+  }
+  .neu-box {
+    background: var(--cw-bg);
+    border-radius: 16px;
+    box-shadow: 6px 6px 12px var(--cw-shadow-dark), -6px -6px 12px var(--cw-shadow-light);
+  }
+  .neu-box-sm {
+    background: var(--cw-bg);
+    border-radius: 10px;
+    box-shadow: 3px 3px 6px var(--cw-shadow-dark), -3px -3px 6px var(--cw-shadow-light);
+  }
+  .neu-inset {
+    background: var(--cw-bg);
+    border-radius: 12px;
+    box-shadow: inset 3px 3px 6px var(--cw-shadow-dark), inset -3px -3px 6px var(--cw-shadow-light);
+  }
+  .neu-inset-lg {
+    background: var(--cw-bg);
+    border-radius: 16px;
+    box-shadow: inset 6px 6px 12px var(--cw-shadow-dark), inset -6px -6px 12px var(--cw-shadow-light);
+  }
+  .neu-btn {
+    background: var(--cw-bg);
+    border-radius: 12px;
+    box-shadow: 4px 4px 8px var(--cw-shadow-dark), -4px -4px 8px var(--cw-shadow-light);
+    border: none;
+    cursor: pointer;
+    transition: all 200ms ease;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .neu-btn:active {
+    box-shadow: inset 3px 3px 6px var(--cw-shadow-dark), inset -3px -3px 6px var(--cw-shadow-light);
+  }
+  .neu-btn-primary {
+    background: linear-gradient(135deg, #4A7CFF, #3A6AEE);
+    color: white;
+    box-shadow: 4px 4px 8px var(--cw-shadow-dark), -4px -4px 8px var(--cw-shadow-light);
+    border: none; border-radius: 12px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .neu-btn-accent {
+    background: linear-gradient(135deg, #FF6B5A, #FF8A65);
+    color: white;
+    box-shadow: 4px 4px 8px var(--cw-shadow-dark), -4px -4px 8px var(--cw-shadow-light);
+    border: none; border-radius: 12px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .neu-input {
+    background: var(--cw-bg);
+    border-radius: 12px;
+    box-shadow: inset 3px 3px 6px var(--cw-shadow-dark), inset -3px -3px 6px var(--cw-shadow-light);
+    border: none;
+    padding: 14px 16px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--cw-text);
+    outline: none;
+    font-size: 15px;
+    width: 100%;
+  }
+  .neu-input:focus {
+    box-shadow: inset 3px 3px 6px var(--cw-shadow-dark), inset -3px -3px 6px var(--cw-shadow-light), 0 0 0 2px var(--cw-primary);
+  }
+  .badge-neu {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 12px; border-radius: 9999px; font-size: 12px; font-weight: 600;
+    box-shadow: 2px 2px 4px var(--cw-shadow-dark), -2px -2px 4px var(--cw-shadow-light);
+    background: var(--cw-bg);
+  }
+  .neu-toggle {
+    width: 52px; height: 28px;
+    background: var(--cw-bg);
+    border-radius: 9999px;
+    box-shadow: inset 3px 3px 6px var(--cw-shadow-dark), inset -3px -3px 6px var(--cw-shadow-light);
+    position: relative; cursor: pointer; transition: all 250ms ease;
+  }
+  .neu-toggle .thumb {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--cw-bg);
+    box-shadow: 2px 2px 4px var(--cw-shadow-dark), -2px -2px 4px var(--cw-shadow-light);
+    position: absolute; top: 3px; left: 3px; transition: all 250ms ease;
+  }
+  .neu-toggle.active { background: var(--cw-primary); box-shadow: inset 2px 2px 4px rgba(0,0,0,0.15); }
+  .neu-toggle.active .thumb { left: 27px; background: white; box-shadow: 2px 2px 4px rgba(0,0,0,0.15); }
+
+  /* Top tab chips */
+  .top-tabs {
+    display: flex; gap: 6px; padding: 16px 20px;
+    overflow-x: auto; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .top-tabs::-webkit-scrollbar { display: none; }
+  .top-tab {
+    padding: 8px 18px; border-radius: 12px; font-size: 13px; font-weight: 500;
+    white-space: nowrap; cursor: pointer; color: var(--cw-text-muted);
+    transition: all 200ms ease; flex-shrink: 0;
+  }
+  .top-tab.active {
+    background: var(--cw-bg); font-weight: 600; color: var(--cw-primary);
+    box-shadow: inset 3px 3px 6px var(--cw-shadow-dark), inset -3px -3px 6px var(--cw-shadow-light);
+  }
+
+  /* Bottom nav */
+  .bottom-nav {
+    position: sticky; bottom: 0; left: 0; right: 0;
+    background: var(--cw-bg);
+    box-shadow: 0 -4px 12px var(--cw-shadow-dark);
+    display: flex; justify-content: space-around; padding: 10px 0 14px;
+    z-index: 20;
+  }
+  .bottom-nav-item {
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    font-size: 10px; color: var(--cw-text-muted); cursor: pointer;
+    transition: color 200ms ease; padding: 4px 8px;
+  }
+  .bottom-nav-item.active { color: var(--cw-primary); font-weight: 600; }
+
+  .m-section { padding: 20px; display: none; }
+  .m-section.active { display: block; }
+  .m-section-title {
+    font-family: 'Fraunces', serif; font-size: 22px; font-weight: 700;
+    margin-bottom: 6px; letter-spacing: -0.5px;
+  }
+  .m-section-desc { font-size: 14px; color: var(--cw-text-muted); margin-bottom: 24px; line-height: 1.5; }
+  .m-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--cw-text-muted); margin-bottom: 12px; }
+  .swatch-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .swatch {
+    border-radius: 10px; padding: 14px 6px 10px; text-align: center;
+    font-size: 9px; font-family: 'Space Mono', monospace;
+  }
+
+  .card-neu {
+    background: var(--cw-bg); border-radius: 18px;
+    box-shadow: 6px 6px 12px var(--cw-shadow-dark), -6px -6px 12px var(--cw-shadow-light);
+    overflow: hidden;
+  }
+
+  @keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+  .fade-in { animation: fadeIn 0.3s ease forwards; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<div class="device-frame">
+
+  <!-- Status Bar -->
+  <div style="padding:12px 20px 0;display:flex;justify-content:space-between;align-items:center;">
+    <span style="font-size:13px;font-weight:600;">9:41</span>
+    <div style="display:flex;gap:6px;align-items:center;">
+      <svg width="16" height="12" fill="currentColor" viewBox="0 0 24 18"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+      <svg width="20" height="12" fill="currentColor" viewBox="0 0 24 12"><rect x="0" y="1" width="20" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="21" y="4" width="2" height="4" rx="0.5"/><rect x="2" y="3" width="14" height="6" rx="1" fill="currentColor"/></svg>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <div style="padding:16px 20px 0;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <h1 style="font-family:'Fraunces',serif;font-size:24px;font-weight:700;letter-spacing:-0.5px;">Cold Wall</h1>
+        <p style="font-size:12px;color:var(--cw-text-muted);">Mobile Design System</p>
+      </div>
+      <div class="neu-box-sm" style="width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;">
+        <div style="width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#4A7CFF,#7C5CFC);display:flex;align-items:center;justify-content:center;">
+          <svg width="14" height="14" fill="white" viewBox="0 0 24 24"><path d="M3 21V9l9-7 9 7v12H3z"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Tabs -->
+  <div class="top-tabs" id="topTabs">
+    <div class="top-tab active" data-tab="colors">Colors</div>
+    <div class="top-tab" data-tab="typography">Type</div>
+    <div class="top-tab" data-tab="shadows">Shadows</div>
+    <div class="top-tab" data-tab="buttons">Buttons</div>
+    <div class="top-tab" data-tab="forms">Forms</div>
+    <div class="top-tab" data-tab="cards">Cards</div>
+    <div class="top-tab" data-tab="badges">Badges</div>
+    <div class="top-tab" data-tab="dashboard">Dashboard</div>
+    <div class="top-tab" data-tab="auth">Auth</div>
+  </div>
+
+  <!-- Content Area -->
+  <div id="contentArea" style="min-height:calc(100vh - 200px);">
+
+    <!-- Colors -->
+    <div class="m-section active" id="sec-colors">
+      <h2 class="m-section-title">Colors</h2>
+      <p class="m-section-desc">A cool, restrained palette with vivid structural accents.</p>
+
+      <div class="m-label">Core</div>
+      <div class="swatch-grid" style="margin-bottom:20px;">
+        <div class="swatch" style="background:#4A7CFF;color:white;">Primary<br>#4A7CFF</div>
+        <div class="swatch" style="background:#FF6B5A;color:white;">Accent<br>#FF6B5A</div>
+        <div class="swatch" style="background:#7C5CFC;color:white;">Purple<br>#7C5CFC</div>
+        <div class="swatch" style="background:#4ECDC4;color:white;">Teal<br>#4ECDC4</div>
+      </div>
+
+      <div class="m-label">Neutrals</div>
+      <div class="swatch-grid" style="margin-bottom:20px;">
+        <div class="swatch" style="background:#F5F7FA;color:#2D3142;">50</div>
+        <div class="swatch" style="background:#E0E5EC;color:#2D3142;">200</div>
+        <div class="swatch" style="background:#8892A4;color:white;">500</div>
+        <div class="swatch" style="background:#2D3142;color:white;">900</div>
+      </div>
+
+      <div class="m-label">Semantic</div>
+      <div class="swatch-grid">
+        <div class="swatch" style="background:#34C77B;color:white;">Success</div>
+        <div class="swatch" style="background:#FFB74D;color:white;">Warning</div>
+        <div class="swatch" style="background:#EF5350;color:white;">Error</div>
+        <div class="swatch" style="background:#42A5F5;color:white;">Info</div>
+      </div>
+    </div>
+
+    <!-- Typography -->
+    <div class="m-section" id="sec-typography">
+      <h2 class="m-section-title">Typography</h2>
+      <p class="m-section-desc">Fraunces for display, DM Sans for body, Space Mono for data.</p>
+
+      <div class="neu-box" style="padding:20px;margin-bottom:16px;">
+        <div class="m-label">Display — Fraunces</div>
+        <p style="font-family:'Fraunces',serif;font-size:32px;font-weight:700;line-height:1.1;letter-spacing:-1px;margin-bottom:8px;">H1 Heading</p>
+        <p style="font-family:'Fraunces',serif;font-size:24px;font-weight:700;line-height:1.15;letter-spacing:-0.5px;margin-bottom:8px;">H2 Heading</p>
+        <p style="font-family:'Fraunces',serif;font-size:20px;font-weight:600;line-height:1.2;margin-bottom:8px;">H3 Heading</p>
+        <p style="font-family:'Fraunces',serif;font-size:17px;font-weight:600;line-height:1.3;">H4 Heading</p>
+      </div>
+
+      <div class="neu-box" style="padding:20px;margin-bottom:16px;">
+        <div class="m-label">Body — DM Sans</div>
+        <p style="font-size:16px;line-height:1.6;margin-bottom:12px;">Lead paragraph with comfortable reading size for mobile screens.</p>
+        <p style="font-size:15px;line-height:1.6;color:var(--cw-text);margin-bottom:12px;">Standard body text for content and descriptions.</p>
+        <p style="font-size:13px;color:var(--cw-text-muted);margin-bottom:8px;">Small helper text and captions.</p>
+        <p style="font-size:11px;color:var(--cw-text-muted);">Caption: metadata labels</p>
+      </div>
+
+      <div class="neu-inset" style="padding:16px;">
+        <div class="m-label">Mono — Space Mono</div>
+        <p style="font-family:'Space Mono',monospace;font-size:13px;line-height:1.6;">
+          .surface {<br>
+          &nbsp;&nbsp;radius: 16px;<br>
+          &nbsp;&nbsp;shadow: neu-md;<br>
+          }
+        </p>
+      </div>
+    </div>
+
+    <!-- Shadows -->
+    <div class="m-section" id="sec-shadows">
+      <h2 class="m-section-title">Shadows</h2>
+      <p class="m-section-desc">Neumorphism is shadow-driven. Every surface is either extruded or inset.</p>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <div style="text-align:center;">
+          <div class="neu-box-sm" style="width:100%;height:100px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;">
+            <span style="font-size:12px;color:var(--cw-text-muted);">Small</span>
+          </div>
+          <span style="font-family:'Space Mono',monospace;font-size:10px;color:var(--cw-text-muted);">neu-sm</span>
+        </div>
+        <div style="text-align:center;">
+          <div class="neu-box" style="width:100%;height:100px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;">
+            <span style="font-size:12px;color:var(--cw-text-muted);">Medium</span>
+          </div>
+          <span style="font-family:'Space Mono',monospace;font-size:10px;color:var(--cw-text-muted);">neu</span>
+        </div>
+        <div style="text-align:center;">
+          <div class="neu-inset" style="width:100%;height:100px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;">
+            <span style="font-size:12px;color:var(--cw-text-muted);">Inset</span>
+          </div>
+          <span style="font-family:'Space Mono',monospace;font-size:10px;color:var(--cw-text-muted);">neu-inset</span>
+        </div>
+        <div style="text-align:center;">
+          <div class="neu-inset-lg" style="width:100%;height:100px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;">
+            <span style="font-size:12px;color:var(--cw-text-muted);">Inset LG</span>
+          </div>
+          <span style="font-family:'Space Mono',monospace;font-size:10px;color:var(--cw-text-muted);">neu-inset-lg</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="m-section" id="sec-buttons">
+      <h2 class="m-section-title">Buttons</h2>
+      <p class="m-section-desc">Extruded surfaces that press inward on tap. Min touch target: 44px.</p>
+
+      <div class="m-label">Variants</div>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:24px;">
+        <button class="neu-btn-primary" style="padding:14px 28px;font-size:15px;font-weight:600;width:100%;">Primary Action</button>
+        <button class="neu-btn-accent" style="padding:14px 28px;font-size:15px;font-weight:600;width:100%;">Accent Action</button>
+        <button class="neu-btn" style="padding:14px 28px;font-size:15px;font-weight:600;color:var(--cw-text);width:100%;">Secondary</button>
+        <button style="padding:14px 28px;font-size:15px;font-weight:600;color:var(--cw-text);width:100%;background:transparent;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;">Ghost Button</button>
+        <button style="padding:14px 28px;font-size:15px;font-weight:600;width:100%;background:linear-gradient(135deg,#EF5350,#E53935);color:white;border:none;border-radius:12px;cursor:pointer;font-family:'DM Sans',sans-serif;box-shadow:4px 4px 8px var(--cw-shadow-dark),-4px -4px 8px var(--cw-shadow-light);">Destructive</button>
+      </div>
+
+      <div class="m-label">Sizes</div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:24px;">
+        <button class="neu-btn-primary" style="padding:8px 14px;font-size:12px;font-weight:600;">XS</button>
+        <button class="neu-btn-primary" style="padding:10px 18px;font-size:13px;font-weight:600;">SM</button>
+        <button class="neu-btn-primary" style="padding:14px 24px;font-size:15px;font-weight:600;">MD</button>
+        <button class="neu-btn-primary" style="padding:16px 32px;font-size:16px;font-weight:600;">LG</button>
+      </div>
+
+      <div class="m-label">With Icons</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="neu-btn-primary" style="padding:12px 20px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;">
+          <svg width="16" height="16" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          Add
+        </button>
+        <button class="neu-btn" style="padding:12px;display:flex;align-items:center;justify-content:center;" aria-label="Settings">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+        <button class="neu-btn" style="padding:12px;display:flex;align-items:center;justify-content:center;" aria-label="Search">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Forms -->
+    <div class="m-section" id="sec-forms">
+      <h2 class="m-section-title">Forms</h2>
+      <p class="m-section-desc">Inset input wells with 44px min touch targets for mobile.</p>
+
+      <div style="margin-bottom:20px;">
+        <label style="font-size:13px;font-weight:600;display:block;margin-bottom:8px;">Project Name</label>
+        <input class="neu-input" placeholder="Enter project name" value="Riverside Tower">
+        <p style="font-size:12px;color:var(--cw-text-muted);margin-top:6px;">Display name for the project</p>
+      </div>
+
+      <div style="margin-bottom:20px;">
+        <label style="font-size:13px;font-weight:600;display:block;margin-bottom:8px;">Location</label>
+        <input class="neu-input" placeholder="City, Country">
+      </div>
+
+      <div style="margin-bottom:20px;">
+        <label style="font-size:13px;font-weight:600;display:block;margin-bottom:8px;">Budget (Error)</label>
+        <input class="neu-input" style="box-shadow:inset 3px 3px 6px var(--cw-shadow-dark),inset -3px -3px 6px var(--cw-shadow-light),0 0 0 2px #EF5350;">
+        <p style="font-size:12px;color:#EF5350;margin-top:6px;">Budget is required</p>
+      </div>
+
+      <div style="margin-bottom:20px;">
+        <label style="font-size:13px;font-weight:600;display:block;margin-bottom:8px;">Description</label>
+        <textarea class="neu-input" style="min-height:80px;resize:vertical;" placeholder="Project scope..."></textarea>
+      </div>
+
+      <div style="margin-bottom:20px;">
+        <label style="font-size:13px;font-weight:600;display:block;margin-bottom:8px;">Type</label>
+        <select class="neu-input" style="cursor:pointer;">
+          <option>Residential</option>
+          <option>Commercial</option>
+          <option>Industrial</option>
+        </select>
+      </div>
+
+      <div class="m-label">Toggles</div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:14px;">Notifications</span>
+          <div class="neu-toggle active" onclick="this.classList.toggle('active')"><div class="thumb"></div></div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:14px;">Auto-scheduling</span>
+          <div class="neu-toggle" onclick="this.classList.toggle('active')"><div class="thumb"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cards -->
+    <div class="m-section" id="sec-cards">
+      <h2 class="m-section-title">Cards</h2>
+      <p class="m-section-desc">Primary container with soft outer shadows. Never use borders.</p>
+
+      <div class="card-neu" style="padding:20px;margin-bottom:16px;">
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+          <div style="width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#4A7CFF,#7C5CFC);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <svg width="22" height="22" fill="white" viewBox="0 0 24 24"><path d="M3 21V9l9-7 9 7v12H3z"/></svg>
+          </div>
+          <div>
+            <h3 style="font-family:'Fraunces',serif;font-size:16px;font-weight:600;">Riverside Tower</h3>
+            <p style="font-size:12px;color:var(--cw-text-muted);">42-story residential development</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <span class="badge-neu" style="font-size:11px;padding:4px 10px;color:#4A7CFF;">In Progress</span>
+          <span class="badge-neu" style="font-size:11px;padding:4px 10px;color:#34C77B;">On Budget</span>
+        </div>
+      </div>
+
+      <!-- Stat Card -->
+      <div class="card-neu" style="padding:20px;margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span style="font-size:13px;color:var(--cw-text-muted);">Active Projects</span>
+          <div class="neu-box-sm" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:8px;">
+            <svg width="16" height="16" fill="none" stroke="#4A7CFF" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          </div>
+        </div>
+        <div style="font-family:'Fraunces',serif;font-size:32px;font-weight:700;">24</div>
+        <div style="display:flex;align-items:center;gap:4px;margin-top:4px;">
+          <span style="font-size:13px;color:#34C77B;font-weight:600;">+12%</span>
+          <span style="font-size:12px;color:var(--cw-text-muted);">vs last quarter</span>
+        </div>
+      </div>
+
+      <!-- Feature Card -->
+      <div class="card-neu" style="padding:20px;">
+        <div class="neu-inset" style="width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;">
+          <svg width="22" height="22" fill="none" stroke="#FF6B5A" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
+        </div>
+        <h3 style="font-family:'Fraunces',serif;font-size:16px;font-weight:600;margin-bottom:6px;">Blueprint Sync</h3>
+        <p style="font-size:14px;color:var(--cw-text-muted);line-height:1.5;">Real-time collaboration on blueprints with version control.</p>
+      </div>
+    </div>
+
+    <!-- Badges -->
+    <div class="m-section" id="sec-badges">
+      <h2 class="m-section-title">Badges</h2>
+      <p class="m-section-desc">Small extruded pills for status and metadata.</p>
+
+      <div class="m-label">Semantic</div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px;">
+        <span class="badge-neu" style="color:var(--cw-text);">Default</span>
+        <span class="badge-neu" style="color:#4A7CFF;">Primary</span>
+        <span class="badge-neu" style="color:#34C77B;">Success</span>
+        <span class="badge-neu" style="color:#FFB74D;">Warning</span>
+        <span class="badge-neu" style="color:#EF5350;">Error</span>
+        <span class="badge-neu" style="color:#42A5F5;">Info</span>
+      </div>
+
+      <div class="m-label">With Dots</div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <span class="badge-neu" style="color:#34C77B;"><span style="width:6px;height:6px;border-radius:50%;background:#34C77B;display:inline-block;"></span> On Track</span>
+        <span class="badge-neu" style="color:#FFB74D;"><span style="width:6px;height:6px;border-radius:50%;background:#FFB74D;display:inline-block;"></span> At Risk</span>
+        <span class="badge-neu" style="color:#EF5350;"><span style="width:6px;height:6px;border-radius:50%;background:#EF5350;display:inline-block;"></span> Delayed</span>
+      </div>
+    </div>
+
+    <!-- Dashboard Sample -->
+    <div class="m-section" id="sec-dashboard">
+      <h2 class="m-section-title">Dashboard</h2>
+      <p class="m-section-desc">Mobile project management dashboard sample.</p>
+
+      <!-- Greeting -->
+      <div style="margin-bottom:20px;">
+        <p style="font-size:13px;color:var(--cw-text-muted);">Good morning,</p>
+        <p style="font-family:'Fraunces',serif;font-size:20px;font-weight:700;">Sarah Chen</p>
+      </div>
+
+      <!-- Stats -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;">
+        <div class="neu-box" style="padding:16px;">
+          <div style="font-size:11px;color:var(--cw-text-muted);margin-bottom:6px;">Revenue</div>
+          <div style="font-family:'Fraunces',serif;font-size:22px;font-weight:700;">$12.4M</div>
+          <div style="font-size:11px;color:#34C77B;font-weight:600;">↑ 8.2%</div>
+        </div>
+        <div class="neu-box" style="padding:16px;">
+          <div style="font-size:11px;color:var(--cw-text-muted);margin-bottom:6px;">Workers</div>
+          <div style="font-family:'Fraunces',serif;font-size:22px;font-weight:700;">1,247</div>
+          <div style="font-size:11px;color:#34C77B;font-weight:600;">↑ 3.1%</div>
+        </div>
+        <div class="neu-box" style="padding:16px;">
+          <div style="font-size:11px;color:var(--cw-text-muted);margin-bottom:6px;">Completion</div>
+          <div style="font-family:'Fraunces',serif;font-size:22px;font-weight:700;">87%</div>
+          <div style="font-size:11px;color:#FFB74D;font-weight:600;">→ 0%</div>
+        </div>
+        <div class="neu-box" style="padding:16px;">
+          <div style="font-size:11px;color:var(--cw-text-muted);margin-bottom:6px;">Safety</div>
+          <div style="font-family:'Fraunces',serif;font-size:22px;font-weight:700;">96</div>
+          <div style="font-size:11px;color:#34C77B;font-weight:600;">↑ 2.4%</div>
+        </div>
+      </div>
+
+      <!-- Chart -->
+      <div class="neu-inset-lg" style="padding:16px;margin-bottom:20px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <span style="font-size:13px;font-weight:600;">Monthly Progress</span>
+          <span style="font-size:11px;color:var(--cw-text-muted);">2026</span>
+        </div>
+        <div style="display:flex;align-items:end;gap:6px;height:120px;">
+          <div style="flex:1;background:linear-gradient(180deg,#4A7CFF,#7C5CFC);border-radius:6px 6px 0 0;height:60%;opacity:0.8;"></div>
+          <div style="flex:1;background:linear-gradient(180deg,#4A7CFF,#7C5CFC);border-radius:6px 6px 0 0;height:75%;"></div>
+          <div style="flex:1;background:linear-gradient(180deg,#4A7CFF,#7C5CFC);border-radius:6px 6px 0 0;height:45%;opacity:0.7;"></div>
+          <div style="flex:1;background:linear-gradient(180deg,#4A7CFF,#7C5CFC);border-radius:6px 6px 0 0;height:90%;"></div>
+          <div style="flex:1;background:linear-gradient(180deg,#FF6B5A,#FF8A65);border-radius:6px 6px 0 0;height:55%;opacity:0.8;"></div>
+          <div style="flex:1;background:linear-gradient(180deg,#4ECDC4,#34C77B);border-radius:6px 6px 0 0;height:82%;"></div>
+          <div style="flex:1;background:linear-gradient(180deg,#4A7CFF,#7C5CFC);border-radius:6px 6px 0 0;height:68%;opacity:0.8;"></div>
+          <div style="flex:1;background:linear-gradient(180deg,#4A7CFF,#7C5CFC);border-radius:6px 6px 0 0;height:95%;"></div>
+        </div>
+      </div>
+
+      <!-- Activity -->
+      <div class="m-label">Recent Activity</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="neu-box-sm" style="padding:14px;display:flex;align-items:center;gap:12px;">
+          <div style="width:8px;height:8px;border-radius:50%;background:#34C77B;flex-shrink:0;"></div>
+          <div style="flex:1;min-width:0;">
+            <p style="font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Riverside Tower — Inspection passed</p>
+            <p style="font-size:11px;color:var(--cw-text-muted);">2h ago</p>
+          </div>
+        </div>
+        <div class="neu-box-sm" style="padding:14px;display:flex;align-items:center;gap:12px;">
+          <div style="width:8px;height:8px;border-radius:50%;background:#FFB74D;flex-shrink:0;"></div>
+          <div style="flex:1;min-width:0;">
+            <p style="font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Metro Station B — Delivery delayed</p>
+            <p style="font-size:11px;color:var(--cw-text-muted);">5h ago</p>
+          </div>
+        </div>
+        <div class="neu-box-sm" style="padding:14px;display:flex;align-items:center;gap:12px;">
+          <div style="width:8px;height:8px;border-radius:50%;background:#4A7CFF;flex-shrink:0;"></div>
+          <div style="flex:1;min-width:0;">
+            <p style="font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Greenfield — Blueprint v2.4 uploaded</p>
+            <p style="font-size:11px;color:var(--cw-text-muted);">1d ago</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Auth Sample -->
+    <div class="m-section" id="sec-auth">
+      <h2 class="m-section-title">Sign In</h2>
+      <p class="m-section-desc">Mobile authentication flow with neumorphic inputs.</p>
+
+      <!-- Brand -->
+      <div style="text-align:center;margin-bottom:32px;">
+        <div style="width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#4A7CFF,#7C5CFC);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+          <svg width="32" height="32" fill="white" viewBox="0 0 24 24"><path d="M3 21V9l9-7 9 7v12H3z"/></svg>
+        </div>
+        <h2 style="font-family:'Fraunces',serif;font-size:24px;font-weight:700;margin-bottom:4px;">Cold Wall</h2>
+        <p style="font-size:13px;color:var(--cw-text-muted);">Sign in to your account</p>
+      </div>
+
+      <!-- Form -->
+      <div style="margin-bottom:18px;">
+        <label style="font-size:13px;font-weight:600;display:block;margin-bottom:8px;">Email</label>
+        <input class="neu-input" placeholder="you@company.com">
+      </div>
+      <div style="margin-bottom:12px;">
+        <label style="font-size:13px;font-weight:600;display:block;margin-bottom:8px;">Password</label>
+        <input class="neu-input" type="password" placeholder="••••••••">
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;">
+          <div class="neu-inset" style="width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;">
+            <svg width="12" height="12" fill="#4A7CFF" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>
+          </div>
+          Remember me
+        </label>
+        <a style="font-size:13px;color:#4A7CFF;text-decoration:none;font-weight:500;">Forgot?</a>
+      </div>
+
+      <button class="neu-btn-primary" style="width:100%;padding:16px;font-size:16px;font-weight:600;margin-bottom:20px;">Sign In</button>
+
+      <div style="text-align:center;font-size:13px;color:var(--cw-text-muted);margin-bottom:16px;">or continue with</div>
+
+      <div style="display:flex;gap:12px;margin-bottom:24px;">
+        <button class="neu-btn" style="flex:1;padding:14px;font-size:14px;font-weight:500;color:var(--cw-text);display:flex;align-items:center;justify-content:center;gap:8px;">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+          Google
+        </button>
+        <button class="neu-btn" style="flex:1;padding:14px;font-size:14px;font-weight:500;color:var(--cw-text);display:flex;align-items:center;justify-content:center;gap:8px;">
+          <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </button>
+      </div>
+
+      <p style="text-align:center;font-size:13px;color:var(--cw-text-muted);">No account? <a style="color:#4A7CFF;font-weight:600;text-decoration:none;">Sign Up</a></p>
+    </div>
+
+  </div>
+
+  <!-- Bottom Nav -->
+  <div class="bottom-nav">
+    <div class="bottom-nav-item active" data-nav="foundation">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
+      <span>Foundation</span>
+    </div>
+    <div class="bottom-nav-item" data-nav="components">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      <span>Components</span>
+    </div>
+    <div class="bottom-nav-item" data-nav="samples">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      <span>Samples</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const tabMap = {
+  foundation: ['colors', 'typography', 'shadows'],
+  components: ['buttons', 'forms', 'cards', 'badges'],
+  samples: ['dashboard', 'auth']
+};
+
+// Tab switching
+document.querySelectorAll('.top-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.top-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const id = tab.dataset.tab;
+    document.querySelectorAll('.m-section').forEach(s => s.classList.remove('active'));
+    const sec = document.getElementById('sec-' + id);
+    if (sec) sec.classList.add('active');
+  });
+});
+
+// Bottom nav switching
+document.querySelectorAll('.bottom-nav-item').forEach(item => {
+  item.addEventListener('click', () => {
+    document.querySelectorAll('.bottom-nav-item').forEach(n => n.classList.remove('active'));
+    item.classList.add('active');
+    const group = item.dataset.nav;
+    const tabs = tabMap[group];
+    // Update top tabs
+    const topTabsEl = document.getElementById('topTabs');
+    topTabsEl.innerHTML = '';
+    tabs.forEach((t, i) => {
+      const el = document.createElement('div');
+      el.className = 'top-tab' + (i === 0 ? ' active' : '');
+      el.dataset.tab = t;
+      el.textContent = t.charAt(0).toUpperCase() + t.slice(1);
+      el.addEventListener('click', () => {
+        topTabsEl.querySelectorAll('.top-tab').forEach(tt => tt.classList.remove('active'));
+        el.classList.add('active');
+        document.querySelectorAll('.m-section').forEach(s => s.classList.remove('active'));
+        const sec = document.getElementById('sec-' + t);
+        if (sec) sec.classList.add('active');
+      });
+      topTabsEl.appendChild(el);
+    });
+    // Show first section
+    document.querySelectorAll('.m-section').forEach(s => s.classList.remove('active'));
+    const firstSec = document.getElementById('sec-' + tabs[0]);
+    if (firstSec) firstSec.classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>
